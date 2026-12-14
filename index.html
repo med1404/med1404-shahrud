@@ -2,15 +2,19 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#07111f" />
+  <meta name="apple-mobile-web-app-title" content="پزشکی ۱۴۰۴" />
+  <meta name="application-name" content="پزشکی ۱۴۰۴ شاهرود" />
+  <meta name="theme-color" content="#060e1a" id="meta-theme-color" />
   <title>پزشکی مهر ۱۴۰۴ شاهرود | پورتال جامع کلاسی</title>
 
-  <!-- Favicon SVG -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Cpath d='M10 34h10l5-14 8 28 6-18 4 4h11' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- App Icons (SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='%2307111f'/%3E%3Ccircle cx='96' cy='96' r='70' fill='none' stroke='url(%23g)' stroke-width='4' opacity='0.28'/%3E%3Cpath d='M26 102h30l16-44 24 84 18-54 12 14h40' fill='none' stroke='url(%23g)' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' fill='%2307111f'/%3E%3Cpath d='M26 102h30l16-44 24 84 18-54 12 14h40' fill='none' stroke='url(%23g)' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <!-- Persian Font: Vazirmatn -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -18,51 +22,57 @@
 
   <!-- Supabase JS Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Portal Config -->
+  <!-- Portal Config (Gracefully falls back to local demo if missing) -->
   <script src="./config.js"></script>
 
   <style>
     :root {
       --bg-primary: #060e1a;
-      --bg-secondary: #0c1729;
-      --bg-card: rgba(15, 28, 48, 0.82);
-      --bg-card-hover: rgba(21, 38, 64, 0.95);
-      --bg-glass: rgba(10, 20, 36, 0.78);
-      --border-color: rgba(56, 189, 248, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.34);
+      --bg-secondary: #0b1628;
+      --bg-elevated: #112038;
+      --bg-card: rgba(14, 27, 47, 0.88);
+      --bg-card-hover: rgba(19, 36, 62, 0.98);
+      --bg-glass: rgba(9, 18, 33, 0.88);
+      --border-color: rgba(56, 189, 248, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.36);
       --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent: #06b6d4;
       --accent-2: #10b981;
-      --accent-glow: rgba(6, 182, 212, 0.25);
+      --accent-soft: rgba(6, 182, 212, 0.14);
+      --accent-glow: rgba(6, 182, 212, 0.22);
       --danger: #f43f5e;
       --warning: #f59e0b;
       --success: #10b981;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.2);
       --radius: 18px;
       --radius-sm: 12px;
-      --sidebar-w: 268px;
+      --sidebar-w: 272px;
       --bottom-nav-h: 68px;
-      --header-h: 66px;
+      --header-h: 64px;
       --font: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
     }
 
     [data-theme="light"] {
-      --bg-primary: #f0f6fa;
+      --bg-primary: #f1f5f9;
       --bg-secondary: #ffffff;
-      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-elevated: #f8fafc;
+      --bg-card: #ffffff;
       --bg-card-hover: #ffffff;
-      --bg-glass: rgba(255, 255, 255, 0.88);
+      --bg-glass: rgba(255, 255, 255, 0.94);
       --border-color: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(6, 182, 212, 0.42);
+      --border-strong: rgba(2, 132, 199, 0.35);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
       --accent: #0284c7;
       --accent-2: #059669;
-      --accent-glow: rgba(2, 132, 199, 0.16);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-glow: rgba(2, 132, 199, 0.15);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -74,7 +84,8 @@
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.7;
-      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     body::before {
@@ -83,50 +94,37 @@
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.11), transparent 38%),
-        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.09), transparent 40%);
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(16, 185, 129, 0.07), transparent 38%);
       z-index: 0;
     }
-
-    button, input, select, textarea {
-      font-family: var(--font);
-      color: inherit;
+    [data-theme="light"] body::before {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(2, 132, 199, 0.06), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(5, 150, 105, 0.05), transparent 40%);
     }
 
+    button, input, select, textarea { font-family: var(--font); color: inherit; }
     a { color: inherit; text-decoration: none; }
 
     /* ==============================================================
-       WELCOME MOTION GRAPHICS SCREEN (LANDSCAPE & REPLAYABLE)
+       WELCOME MOTION GRAPHICS SCREEN (LANDSCAPE INTRO)
        ============================================================== */
     #welcome-screen {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 50% 42%, #0c223b 0%, #050c17 72%);
+      background: radial-gradient(circle at 50% 42%, #0c223b 0%, #050c17 74%);
       display: none;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       opacity: 1;
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
-
-    #welcome-screen.active {
-      display: flex;
-    }
-
-    #welcome-screen.fade-out {
-      opacity: 0;
-      transform: scale(1.03);
-      pointer-events: none;
-    }
-
-    #welcome-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
+    #welcome-screen.active { display: flex; }
+    #welcome-screen.fade-out { opacity: 0; transform: scale(1.03); pointer-events: none; }
+    #welcome-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
     .welcome-grid-overlay {
       position: absolute;
@@ -145,23 +143,21 @@
       text-align: center;
       padding: 2rem;
       max-width: 780px;
-      animation: welcomeReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: welcomeReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
     @keyframes welcomeReveal {
-      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .emblem-ring {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 1.4rem;
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 1.3rem;
       position: relative;
       display: grid;
       place-items: center;
     }
-
     .emblem-ring::before, .emblem-ring::after {
       content: "";
       position: absolute;
@@ -172,7 +168,6 @@
       border-right-color: #10b981;
       animation: spinSlow 6s linear infinite;
     }
-
     .emblem-ring::after {
       inset: 10px;
       border-top-color: transparent;
@@ -181,26 +176,22 @@
       border-left-color: rgba(16, 185, 129, 0.65);
       animation: spinSlow 4s linear infinite reverse;
     }
-
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
 
     .emblem-core {
-      width: 72px;
-      height: 72px;
+      width: 70px;
+      height: 70px;
       border-radius: 50%;
       background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(16, 185, 129, 0.22));
       border: 1px solid rgba(56, 189, 248, 0.45);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 35px rgba(6, 182, 212, 0.35);
+      box-shadow: 0 0 32px rgba(6, 182, 212, 0.35);
       animation: pulseGlow 2.4s ease-in-out infinite;
     }
-
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 24px rgba(6, 182, 212, 0.3); transform: scale(1); }
-      50% { box-shadow: 0 0 46px rgba(16, 185, 129, 0.55); transform: scale(1.06); }
+      0%, 100% { box-shadow: 0 0 22px rgba(6, 182, 212, 0.3); transform: scale(1); }
+      50% { box-shadow: 0 0 42px rgba(16, 185, 129, 0.52); transform: scale(1.05); }
     }
 
     .welcome-badge {
@@ -215,26 +206,22 @@
       font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 1rem;
-      letter-spacing: 0.3px;
     }
-
     .welcome-title {
-      font-size: clamp(2rem, 4.8vw, 3.4rem);
+      font-size: clamp(2rem, 4.8vw, 3.35rem);
       font-weight: 900;
       background: linear-gradient(120deg, #ffffff 15%, #67e8f9 55%, #34d399 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
       line-height: 1.3;
     }
-
     .welcome-subtitle {
       color: #cbd5e1;
-      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      font-size: clamp(0.95rem, 1.5vw, 1.12rem);
       max-width: 560px;
       margin: 0 auto 2rem;
     }
-
     .welcome-btn {
       display: inline-flex;
       align-items: center;
@@ -243,36 +230,29 @@
       border-radius: 999px;
       border: none;
       cursor: pointer;
-      font-size: 1.02rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
       color: #04131e;
       background: linear-gradient(135deg, #22d3ee, #34d399);
-      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.38);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .welcome-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 14px 38px rgba(16, 185, 129, 0.5);
-    }
+    .welcome-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 38px rgba(16, 185, 129, 0.48); }
 
     /* ==============================================================
-       OPTIONAL CLASS ACCESS GATE
+       ACCESS GATE
        ============================================================== */
     #access-gate {
       position: fixed;
       inset: 0;
       z-index: 9500;
       background: rgba(5, 12, 23, 0.96);
-      backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
     }
-
     #access-gate.active { display: flex; }
-
     .gate-card {
       width: 100%;
       max-width: 400px;
@@ -285,7 +265,7 @@
     }
 
     /* ==============================================================
-       LAYOUT: DUAL ORIENTATION (LANDSCAPE SIDEBAR / PORTRAIT BOTTOM NAV)
+       LAYOUT: DUAL ORIENTATION
        ============================================================== */
     .app-shell {
       position: relative;
@@ -294,7 +274,6 @@
       min-height: 100vh;
     }
 
-    /* Desktop / Landscape Sidebar */
     .sidebar {
       width: var(--sidebar-w);
       position: fixed;
@@ -302,12 +281,12 @@
       right: 0;
       bottom: 0;
       background: var(--bg-glass);
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(14px);
       border-left: 1px solid var(--border-color);
-      padding: 1.4rem 1rem;
+      padding: 1.25rem 0.95rem;
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
+      gap: 1rem;
       z-index: 40;
     }
 
@@ -315,10 +294,9 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 0.4rem 0.5rem 1rem;
+      padding: 0.35rem 0.45rem 0.95rem;
       border-bottom: 1px solid var(--border-color);
     }
-
     .brand-icon {
       width: 44px;
       height: 44px;
@@ -327,68 +305,61 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 18px var(--accent-glow);
+      box-shadow: 0 6px 16px var(--accent-glow);
       color: #031520;
     }
-
-    .brand-text h1 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-
-    .brand-text span {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-    }
+    .brand-text h1 { font-size: 0.98rem; font-weight: 800; line-height: 1.35; }
+    .brand-text span { font-size: 0.75rem; color: var(--text-secondary); }
 
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex: 1;
     }
-
     .nav-btn {
       display: flex;
       align-items: center;
       gap: 12px;
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 11px 14px;
+      border-radius: 13px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
       text-align: right;
     }
-
-    .nav-btn:hover {
-      background: rgba(6, 182, 212, 0.08);
-      color: var(--text-primary);
-    }
-
+    .nav-btn:hover { background: var(--accent-soft); color: var(--text-primary); }
     .nav-btn.active {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(16, 185, 129, 0.14));
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.17), rgba(16, 185, 129, 0.12));
       border-color: var(--border-strong);
       color: var(--text-primary);
-      box-shadow: 0 4px 14px var(--accent-glow);
+      font-weight: 700;
     }
-
-    .nav-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .nav-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .nav-count {
+      margin-right: auto;
+      font-size: 0.74rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+    .nav-btn.active .nav-count { color: var(--accent); border-color: var(--border-strong); }
 
     .sidebar-footer {
       border-top: 1px solid var(--border-color);
-      padding-top: 1rem;
+      padding-top: 0.9rem;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
-    /* Main Content Area */
     .main-area {
       flex: 1;
       margin-right: var(--sidebar-w);
@@ -403,21 +374,21 @@
       z-index: 30;
       height: var(--header-h);
       background: var(--bg-glass);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
-      padding: 0 1.5rem;
+      padding: 0 1.4rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
     .topbar-title {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
-
     .topbar-mobile-logo {
       display: none;
       width: 34px;
@@ -428,72 +399,109 @@
       color: #031520;
       flex-shrink: 0;
     }
-
     .topbar h2 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-dot {
+      display: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulseSync 1.2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .sync-dot.syncing { display: inline-block; }
+    @keyframes pulseSync { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.2); } }
+
+    /* Global Search Trigger in Topbar */
+    .global-search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+      min-width: 195px;
+    }
+    .global-search-trigger:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .kbd-hint {
+      margin-right: auto;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      direction: ltr;
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 13px;
-      border-radius: 12px;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 11px;
       border: 1px solid var(--border-color);
       background: var(--bg-card);
       color: var(--text-primary);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
     }
-
-    .icon-btn:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
+    .icon-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
     .icon-btn.primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #031520;
       border: none;
-      font-weight: 700;
+      font-weight: 800;
     }
-
     .icon-btn.admin-active {
-      background: rgba(16, 185, 129, 0.16);
+      background: rgba(16, 185, 129, 0.15);
       border-color: rgba(16, 185, 129, 0.5);
-      color: #34d399;
+      color: #10b981;
     }
 
     .content-wrap {
-      padding: 1.5rem;
+      padding: 1.4rem;
       max-width: 1280px;
       width: 100%;
       margin: 0 auto;
     }
 
-    /* Setup Banner */
     .mode-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: 14px;
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.35);
       color: #fbbf24;
-      font-size: 0.86rem;
-      margin-bottom: 1.25rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
     }
     [data-theme="light"] .mode-banner { color: #b45309; background: rgba(245, 158, 11, 0.14); }
     .mode-banner.show { display: flex; }
@@ -505,16 +513,15 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: var(--bottom-nav-h);
-      background: var(--bg-glass);
-      backdrop-filter: blur(20px);
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg-secondary);
       border-top: 1px solid var(--border-color);
       z-index: 50;
-      padding: 6px 8px;
       justify-content: space-around;
       align-items: center;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18);
     }
-
     .bottom-nav-btn {
       flex: 1;
       display: flex;
@@ -530,149 +537,215 @@
       cursor: pointer;
       padding: 6px 2px;
       border-radius: 12px;
-      transition: all 0.2s ease;
+      transition: color 0.16s ease, background-color 0.16s ease;
     }
-
     .bottom-nav-btn svg { width: 21px; height: 21px; }
+    .bottom-nav-btn.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 
-    .bottom-nav-btn.active {
-      color: var(--accent);
-      background: rgba(6, 182, 212, 0.12);
-    }
-
-    /* Portrait & Small Screen Responsive Switch */
+    /* Mobile & Portrait Performance + Layout Switch */
     @media (max-width: 900px) and (orientation: portrait), (max-width: 760px) {
       .sidebar { display: none; }
-      .main-area { margin-right: 0; padding-bottom: calc(var(--bottom-nav-h) + 16px); }
+      .main-area { margin-right: 0; padding-bottom: calc(var(--bottom-nav-h) + 24px); }
       .bottom-nav { display: flex; }
-      .topbar { padding: 0 1rem; }
+      .topbar { padding: 0 0.85rem; backdrop-filter: none; background: var(--bg-secondary); }
       .topbar-mobile-logo { display: grid; }
-      .content-wrap { padding: 1rem; }
+      .content-wrap { padding: 0.95rem; }
       .hide-mobile-label { display: none; }
+      .global-search-trigger { min-width: auto; padding: 8px 10px; }
+      .global-search-trigger .search-text, .kbd-hint { display: none; }
+      .card:hover { transform: none; }
     }
 
     /* ==============================================================
-       UI COMPONENTS: CARDS, STATS, FILTERS, BADGES
+       DASHBOARD WIDGETS: HERO, TODAY, EXAM COUNTDOWN, STATS
        ============================================================== */
-    .section { display: none; animation: fadeIn 0.28s ease; }
+    .section { display: none; animation: fadeIn 0.22s ease; }
     .section.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .hero-card {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(16, 185, 129, 0.11));
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(16, 185, 129, 0.1));
       border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 1.6rem;
-      margin-bottom: 1.5rem;
+      border-radius: 20px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.2rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
+    [data-theme="light"] .hero-card {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.09), rgba(5, 150, 105, 0.08));
+    }
+    .hero-card h3 { font-size: 1.24rem; font-weight: 900; margin-bottom: 0.25rem; }
+    .hero-card p { color: var(--text-secondary); font-size: 0.89rem; max-width: 600px; }
+    .today-date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
 
-    .hero-card h3 {
-      font-size: 1.32rem;
+    .dashboard-widgets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.45rem;
+    }
+    @media (max-width: 960px) { .dashboard-widgets-grid { grid-template-columns: 1fr; } }
+
+    .widget-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .widget-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .widget-head h4 {
+      font-size: 0.98rem;
       font-weight: 800;
-      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
-    .hero-card p {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      max-width: 620px;
+    .today-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
     }
+    .today-time {
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .today-info { min-width: 0; flex: 1; }
+    .today-info strong { display: block; font-size: 0.92rem; line-height: 1.4; }
+    .today-info span { font-size: 0.79rem; color: var(--text-secondary); }
 
+    /* Exam Countdown Items */
+    .exam-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-right: 3px solid var(--warning);
+    }
+    .exam-item.soon { border-right-color: var(--danger); }
+    .exam-item.past { opacity: 0.62; border-right-color: var(--text-muted); }
+
+    .countdown-pill {
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      text-align: center;
+      background: rgba(245, 158, 11, 0.15);
+      color: #f59e0b;
+    }
+    [data-theme="light"] .countdown-pill { color: #b45309; }
+    .exam-item.soon .countdown-pill { background: rgba(244, 63, 94, 0.16); color: #f43f5e; }
+    .exam-item.past .countdown-pill { background: var(--bg-card); color: var(--text-muted); }
+
+    /* Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.6rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
     }
+    @media (max-width: 760px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .stat-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius);
-      padding: 1.15rem 1.25rem;
+      padding: 1rem 1.15rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.15s ease;
     }
-
-    .stat-value {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
+    .stat-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .stat-value { font-size: 1.55rem; font-weight: 900; color: var(--accent); line-height: 1.2; }
+    .stat-label { font-size: 0.81rem; color: var(--text-secondary); margin-top: 2px; }
     .stat-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: rgba(6, 182, 212, 0.12);
-      color: var(--accent);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
       display: grid;
       place-items: center;
+      font-size: 1.2rem;
     }
 
+    /* ==============================================================
+       CARDS, FILTERS, SCHEDULE TABLE/CARDS, SKELETON
+       ============================================================== */
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
       margin-bottom: 1rem;
     }
-
-    .section-head h3 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .section-head h3 { font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 
     .toolbar {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
     }
-
     .search-input, .filter-select {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.18s ease;
     }
-
     .search-input { flex: 1; min-width: 210px; }
     .search-input:focus, .filter-select:focus { border-color: var(--accent); }
 
-    .pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 1.2rem;
-    }
-
+    .pills { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 1.15rem; }
     .pill {
       padding: 7px 14px;
       border-radius: 999px;
@@ -682,19 +755,19 @@
       font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.16s ease;
     }
-
+    .pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
     .pill.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #031520;
       border-color: transparent;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 1rem;
     }
 
@@ -702,200 +775,193 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius);
-      padding: 1.2rem;
-      box-shadow: var(--shadow);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      position: relative;
+      gap: 0.7rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      background: rgba(6, 182, 212, 0.14);
+      background: var(--accent-soft);
       color: #38bdf8;
     }
     [data-theme="light"] .badge { color: #0369a1; }
-
-    .badge.urgent { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+    .badge.urgent { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
     [data-theme="light"] .badge.urgent { color: #be123c; }
-
-    .badge.exam { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .badge.exam { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
     [data-theme="light"] .badge.exam { color: #b45309; }
-
-    .badge.green { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .badge.green { background: rgba(16, 185, 129, 0.15); color: #34d399; }
     [data-theme="light"] .badge.green { color: #047857; }
 
-    .card-title {
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.45;
-    }
-
-    .card-desc {
-      font-size: 0.87rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
+    .card-title { font-size: 0.99rem; font-weight: 800; line-height: 1.48; }
+    .card-desc { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.65; white-space: pre-line; }
     .card-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-muted);
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 7px;
       border-top: 1px dashed var(--border-color);
     }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
+    .card-actions { display: flex; gap: 7px; margin-top: 4px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 9px 14px;
+      gap: 6px;
+      padding: 8px 13px;
       border-radius: 11px;
       border: 1px solid var(--border-color);
-      background: rgba(6, 182, 212, 0.12);
+      background: var(--accent-soft);
       color: var(--text-primary);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
     }
-
     .btn:hover { background: rgba(6, 182, 212, 0.22); border-color: var(--accent); }
+    .btn.solid { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #031520; border: none; font-weight: 800; }
+    .btn.solid:hover { opacity: 0.94; }
+    .btn.ghost { background: var(--bg-elevated); color: var(--text-secondary); }
+    .btn.ghost:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .btn.edit { background: rgba(245, 158, 11, 0.13); border-color: rgba(245, 158, 11, 0.32); color: #f59e0b; }
+    [data-theme="light"] .btn.edit { color: #b45309; }
+    .btn.edit:hover { background: rgba(245, 158, 11, 0.22); }
+    .btn.danger { background: rgba(244, 63, 94, 0.13); border-color: rgba(244, 63, 94, 0.32); color: #f43f5e; }
+    .btn.danger:hover { background: rgba(244, 63, 94, 0.24); }
+    .btn-sm { padding: 6px 10px; font-size: 0.77rem; border-radius: 9px; }
 
-    .btn.solid {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #031520;
-      border: none;
-    }
-
-    .btn.danger {
-      background: rgba(244, 63, 94, 0.14);
-      border-color: rgba(244, 63, 94, 0.35);
-      color: #fb7185;
-    }
-
-    .btn.danger:hover { background: rgba(244, 63, 94, 0.25); }
-
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 9px; }
-
-    /* Schedule Table / List */
-    .schedule-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .schedule-row {
+    /* Responsive Schedule Table (Desktop) + Cards (Mobile) */
+    .schedule-table-wrap {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 1rem 1.2rem;
-      display: grid;
-      grid-template-columns: 145px 1fr auto;
-      align-items: center;
-      gap: 1rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
+    .schedule-table { width: 100%; border-collapse: collapse; }
+    .schedule-table th {
+      text-align: right;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 800;
+    }
+    .schedule-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.89rem;
+      vertical-align: middle;
+    }
+    .schedule-table tr:last-child td { border-bottom: none; }
+    .schedule-table tbody tr:hover { background: var(--accent-soft); }
 
-    @media (max-width: 680px) {
-      .schedule-row { grid-template-columns: 1fr; gap: 0.6rem; }
+    .schedule-mobile-list { display: none; flex-direction: column; gap: 0.75rem; }
+    @media (max-width: 780px) {
+      .schedule-table-wrap { display: none; }
+      .schedule-mobile-list { display: flex; }
     }
 
     .time-chip {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: rgba(6, 182, 212, 0.12);
+      padding: 5px 11px;
+      border-radius: 10px;
+      background: var(--accent-soft);
       color: var(--accent);
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.83rem;
+      white-space: nowrap;
     }
 
-    /* Empty & Loading States */
+    /* Skeleton Loader */
+    .skeleton-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .skel-line {
+      height: 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--bg-elevated) 25%, rgba(148, 163, 184, 0.16) 50%, var(--bg-elevated) 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.3s infinite linear;
+    }
+    @keyframes skelShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
     .empty-state {
       text-align: center;
-      padding: 2.5rem 1rem;
+      padding: 2.2rem 1rem;
       color: var(--text-muted);
       background: var(--bg-card);
       border: 1px dashed var(--border-color);
       border-radius: var(--radius);
+      font-size: 0.9rem;
     }
 
     /* ==============================================================
-       MODALS (VIDEO PLAYER, ADMIN LOGIN, ADMIN PANEL)
+       MODALS (SEARCH, VIDEO, PDF PREVIEW, INSTALL, LOGIN, ADMIN, CONFIRM)
        ============================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 1000;
       background: rgba(3, 8, 18, 0.78);
-      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 0.9rem;
       overflow-y: auto;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
       max-width: 560px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       background: var(--bg-secondary);
       border: 1px solid var(--border-strong);
       border-radius: 22px;
-      padding: 1.5rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      animation: fadeIn 0.22s ease;
+      padding: 1.4rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      animation: fadeIn 0.2s ease;
     }
-
-    .modal.wide { max-width: 820px; }
+    .modal.wide { max-width: 860px; }
+    .modal.pdf-wide { max-width: 960px; }
+    .modal.compact { max-width: 400px; }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding-bottom: 1rem;
-      margin-bottom: 1.1rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
       border-bottom: 1px solid var(--border-color);
     }
-
-    .modal-header h3 { font-size: 1.1rem; font-weight: 800; }
+    .modal-header h3 { font-size: 1.06rem; font-weight: 800; }
 
     .close-btn {
       width: 34px;
@@ -905,47 +971,29 @@
       background: transparent;
       color: var(--text-secondary);
       cursor: pointer;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
-
     .close-btn:hover { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.9rem;
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
     @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
-
-    .form-group label {
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
+    .form-group label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
     .form-control {
       width: 100%;
       background: var(--bg-primary);
       border: 1px solid var(--border-color);
       border-radius: 11px;
       padding: 10px 12px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       outline: none;
     }
-
     .form-control:focus { border-color: var(--accent); }
-
     textarea.form-control { min-height: 82px; resize: vertical; }
 
     .video-embed-box {
@@ -958,38 +1006,65 @@
       display: grid;
       place-items: center;
     }
+    .video-embed-box iframe, .video-embed-box video { width: 100%; height: 100%; border: none; }
 
-    .video-embed-box iframe, .video-embed-box video {
+    .pdf-embed-box {
       width: 100%;
-      height: 100%;
-      border: none;
+      height: min(68vh, 620px);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      display: grid;
+      place-items: center;
     }
+    .pdf-embed-box iframe { width: 100%; height: 100%; border: none; }
 
-    /* Toast notification */
+    /* Global Search Results */
+    .search-result-list { display: flex; flex-direction: column; gap: 8px; margin-top: 1rem; max-height: 55vh; overflow-y: auto; }
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      text-align: right;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .search-result-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Toast */
     #toast {
       position: fixed;
       bottom: 84px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%) translateY(18px);
       z-index: 10000;
       background: #0f172a;
       color: #fff;
       border: 1px solid var(--border-strong);
       padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.87rem;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.28s ease;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .admin-only { display: none; }
     body.is-admin .admin-only { display: inline-flex; }
-    body.is-admin .admin-only-block { display: block; }
   </style>
 </head>
 <body>
@@ -1032,7 +1107,7 @@
       <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
         پورتال پزشکی مهر ۱۴۰۴ شاهرود خصوصی است. لطفاً کد دعوت کلاسی را وارد کنید.
       </p>
-      <input id="gate-code-input" class="form-control" type="password" placeholder="کد دعوت کلاسی..." style="text-align: center; margin-bottom: 0.9rem;" />
+      <input id="gate-code-input" class="form-control" type="password" placeholder="کد دعوت کلاسی..." style="text-align: center; margin-bottom: 0.9rem;" onkeydown="if(event.key==='Enter') verifyClassGate()" />
       <button class="btn solid" style="width: 100%;" onclick="verifyClassGate()">ورود به سایت</button>
       <div id="gate-error" style="color: var(--danger); font-size: 0.82rem; margin-top: 0.6rem;"></div>
     </div>
@@ -1059,31 +1134,40 @@
         <button class="nav-btn active" data-section="dashboard" onclick="switchSection('dashboard')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
           <span>داشبورد و اطلاعیه‌ها</span>
+          <span class="nav-count" id="nav-c-ann">0</span>
         </button>
         <button class="nav-btn" data-section="videos" onclick="switchSection('videos')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
           <span>ویدیوهای ضبط‌شده</span>
+          <span class="nav-count" id="nav-c-vid">0</span>
         </button>
         <button class="nav-btn" data-section="schedule" onclick="switchSection('schedule')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
           <span>برنامه هفتگی</span>
+          <span class="nav-count" id="nav-c-sch">0</span>
         </button>
         <button class="nav-btn" data-section="labs" onclick="switchSection('labs')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
           <span>کلاس‌های عملی</span>
+          <span class="nav-count" id="nav-c-lab">0</span>
         </button>
         <button class="nav-btn" data-section="resources" onclick="switchSection('resources')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
           <span>جزوات و فایل‌ها</span>
+          <span class="nav-count" id="nav-c-res">0</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <button class="icon-btn" style="width: 100%; justify-content: center;" onclick="openWelcomeScreen()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <button class="icon-btn" style="width: 100%;" onclick="openModal('install-modal')">
+          <span>📲</span>
+          <span>نصب به صورت اپلیکیشن</span>
+        </button>
+        <button class="icon-btn" style="width: 100%;" onclick="openWelcomeScreen()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           <span>پخش مجدد اینترو</span>
         </button>
-        <button id="sidebar-admin-btn" class="icon-btn primary" style="width: 100%; justify-content: center;" onclick="handleAdminButton()">
+        <button id="sidebar-admin-btn" class="icon-btn primary" style="width: 100%;" onclick="handleAdminButton()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span id="sidebar-admin-label">ورود ادمین</span>
         </button>
@@ -1098,35 +1182,44 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           </div>
           <h2 id="page-title">داشبورد و اطلاعیه‌ها</h2>
+          <span id="sync-dot" class="sync-dot" title="در حال به‌روزرسانی اطلاعات..."></span>
         </div>
 
+        <button class="global-search-trigger" onclick="openGlobalSearch()" title="جستجوی سریع در کل سایت (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-text">جستجوی سریع...</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+
         <div class="topbar-actions">
-          <button class="icon-btn" onclick="openWelcomeScreen()" title="پخش انیمیشن خوش‌آمدگویی">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span class="hide-mobile-label">اینترو</span>
+          <button class="icon-btn" onclick="manualRefresh()" title="به‌روزرسانی اطلاعات">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button class="icon-btn" onclick="openModal('install-modal')" title="نصب روی گوشی">
+            <span>📲</span>
           </button>
           <button class="icon-btn" onclick="toggleTheme()" title="تغییر تم شب/روز">
             <span id="theme-icon">☀️</span>
           </button>
           <button id="topbar-admin-btn" class="icon-btn primary" onclick="handleAdminButton()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <span id="topbar-admin-label">پنل ادمین</span>
           </button>
         </div>
       </header>
 
       <div class="content-wrap">
-        <!-- Banner shown only if Supabase is not configured yet -->
+        <!-- Demo Mode Banner -->
         <div id="demo-banner" class="mode-banner">
-          <span>⚠️ <strong>حالت پیش‌نمایش محلی:</strong> هنوز اطلاعات Supabase در فایل <code>config.js</code> وارد نشده است. پس از تکمیل <code>config.js</code>، تغییرات پنل ادمین به‌صورت آنلاین برای کل کلاس ذخیره می‌شود.</span>
+          <span>⚠️ <strong>حالت پیش‌نمایش محلی:</strong> فایل <code>config.js</code> هنوز به Supabase وصل نشده است.</span>
         </div>
 
         <!-- Admin Active Bar -->
-        <div id="admin-status-bar" class="mode-banner" style="background: rgba(16, 185, 129, 0.13); border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
-          <span>🛡️ <strong>حالت مدیریت (ادمین) فعال است.</strong> می‌توانید به تمام بخش‌ها مورد جدید اضافه یا حذف کنید.</span>
-          <div style="display:flex; gap:8px;">
+        <div id="admin-status-bar" class="mode-banner" style="background: rgba(16, 185, 129, 0.13); border-color: rgba(16, 185, 129, 0.4); color: #10b981;">
+          <span>🛡️ <strong>حالت مدیریت (ادمین) فعال است.</strong> روی هر کارت می‌توانید <strong>ویرایش</strong> یا <strong>حذف</strong> بزنید.</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-sm solid" onclick="openAdminAddModal()">+ افزودن محتوای جدید</button>
-            <button class="btn btn-sm danger" onclick="adminLogout()">خروج از ادمین</button>
+            <button class="btn btn-sm danger" onclick="adminLogout()">خروج</button>
           </div>
         </div>
 
@@ -1134,40 +1227,64 @@
         <section id="sec-dashboard" class="section active">
           <div class="hero-card">
             <div>
+              <div class="today-date-chip" id="hero-today-date">📅 در حال بارگذاری تاریخ...</div>
               <h3>پورتال جامع پزشکی مهر ۱۴۰۴ شاهرود 🩺</h3>
-              <p>همه ویدیوهای ضبط‌شده، برنامه‌های نظری و عملی و جزوات درسی یکجا و دسته‌بندی‌شده؛ بدون نیاز به گشتن در پیام‌های تلگرام.</p>
+              <p>همه ویدیوهای ضبط‌شده، برنامه کلاس‌های نظری و عملی، روزشمار امتحانات و جزوات درسی؛ یکجا، سریع و بدون شلوغی تلگرام.</p>
             </div>
-            <button class="btn solid admin-only" onclick="openAdminAddModal('announcements')">+ اطلاعیه جدید</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn solid admin-only" onclick="openAdminAddModal('announcements')">+ اطلاعیه جدید</button>
+              <button class="btn ghost" onclick="openWelcomeScreen()">▶ اینترو</button>
+            </div>
           </div>
 
+          <!-- Stats Quick Links -->
           <div class="stats-grid">
-            <div class="stat-card">
+            <div class="stat-card" onclick="switchSection('videos')">
               <div>
                 <div class="stat-value" id="stat-videos">0</div>
                 <div class="stat-label">ویدیوی ضبط‌شده</div>
               </div>
               <div class="stat-icon">🎬</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card" onclick="switchSection('schedule')">
               <div>
                 <div class="stat-value" id="stat-schedule">0</div>
-                <div class="stat-label">کلاس در برنامه هفتگی</div>
+                <div class="stat-label">کلاس هفتگی</div>
               </div>
               <div class="stat-icon">📅</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card" onclick="switchSection('labs')">
               <div>
                 <div class="stat-value" id="stat-labs">0</div>
-                <div class="stat-label">جلسه کلاس عملی</div>
+                <div class="stat-label">کلاس عملی</div>
               </div>
               <div class="stat-icon">🔬</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card" onclick="switchSection('resources')">
               <div>
                 <div class="stat-value" id="stat-resources">0</div>
-                <div class="stat-label">جزوه و فایل درسی</div>
+                <div class="stat-label">جزوه و فایل</div>
               </div>
               <div class="stat-icon">📚</div>
+            </div>
+          </div>
+
+          <!-- Two Smart Widgets: Today's Classes + Exam Countdown -->
+          <div class="dashboard-widgets-grid">
+            <div class="widget-box">
+              <div class="widget-head">
+                <h4>🗓️ برنامه امروز (<span id="widget-today-weekday">...</span>)</h4>
+                <button class="btn btn-sm ghost" onclick="switchSection('schedule')">برنامه کامل ←</button>
+              </div>
+              <div id="today-classes-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <div class="widget-box">
+              <div class="widget-head">
+                <h4>⏳ روزشمار امتحانات و کوییزها</h4>
+                <button class="btn btn-sm solid admin-only" onclick="openAdminAddExam()">+ ثبت امتحان</button>
+              </div>
+              <div id="exam-countdown-list" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
           </div>
 
@@ -1200,7 +1317,7 @@
             <button class="btn btn-sm solid admin-only" onclick="openAdminAddModal('schedule')">+ افزودن کلاس</button>
           </div>
           <div class="pills" id="schedule-day-pills"></div>
-          <div id="schedule-list" class="schedule-list"></div>
+          <div id="schedule-container"></div>
         </section>
 
         <!-- ==================== SECTION 4: LABS ==================== -->
@@ -1220,7 +1337,7 @@
             <button class="btn btn-sm solid admin-only" onclick="openAdminAddModal('resources')">+ افزودن فایل/جزوه</button>
           </div>
           <div class="toolbar">
-            <input id="res-search" class="search-input" type="text" placeholder="جستجو در نام جزوه یا درس..." oninput="renderResources()" />
+            <input id="res-search" class="search-input" type="text" placeholder="جستجو در نام جزوه، درس یا توضیحات..." oninput="renderResources()" />
             <select id="res-course-filter" class="filter-select" onchange="renderResources()">
               <option value="ALL">همه دروس</option>
             </select>
@@ -1256,7 +1373,40 @@
   </div>
 
   <!-- ==============================================================
-       MODAL: VIDEO PLAYER
+       MODAL: CUSTOM CONFIRMATION (REPLACES NATIVE CONFIRM)
+       ============================================================== -->
+  <div id="confirm-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('confirm-modal')">
+    <div class="modal compact">
+      <div class="modal-header">
+        <h3>🗑️ تایید حذف</h3>
+        <button class="close-btn" onclick="closeModal('confirm-modal')">×</button>
+      </div>
+      <p id="confirm-modal-text" class="card-desc" style="margin-bottom: 1.2rem;">آیا از حذف این مورد مطمئن هستید؟</p>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn ghost" onclick="closeModal('confirm-modal')">انصراف</button>
+        <button id="confirm-modal-ok" class="btn danger" style="background:var(--danger); color:#fff; border:none;">حذف کن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================================
+       MODAL: GLOBAL QUICK SEARCH
+       ============================================================== -->
+  <div id="search-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('search-modal')">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h3>🔍 جستجوی سریع در کل پورتال</h3>
+        <button class="close-btn" onclick="closeModal('search-modal')">×</button>
+      </div>
+      <input id="global-search-input" class="form-control" type="text" placeholder="نام درس، استاد، عنوان ویدیو، جزوه یا امتحان را بنویسید..." oninput="runGlobalSearch()" />
+      <div id="global-search-results" class="search-result-list">
+        <div class="empty-state">برای شروع جستجو حداقل یک کلمه تایپ کنید...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================================
+       MODAL: VIDEO PLAYER (APARAT / YOUTUBE / DRIVE / MP4)
        ============================================================== -->
   <div id="video-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('video-modal')">
     <div class="modal wide">
@@ -1267,9 +1417,59 @@
       <div id="vm-player" class="video-embed-box"></div>
       <p id="vm-desc" class="card-desc" style="margin-bottom: 1rem;"></p>
       <div style="display:flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span id="vm-meta" style="font-size:0.84rem; color:var(--text-muted);"></span>
-        <a id="vm-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="btn solid">باز کردن لینک مستقیم ↗</a>
+        <span id="vm-meta" style="font-size:0.83rem; color:var(--text-muted);"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="vm-share-btn" class="btn ghost">🔗 اشتراک‌گذاری</button>
+          <a id="vm-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="btn solid">باز کردن در صفحه جدید ↗</a>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==============================================================
+       MODAL: RESOURCE / PDF IN-SITE PREVIEW (GOOGLE DRIVE & PDF)
+       ============================================================== -->
+  <div id="pdf-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('pdf-modal')">
+    <div class="modal pdf-wide">
+      <div class="modal-header">
+        <h3 id="pm-title">پیش‌نمایش فایل</h3>
+        <button class="close-btn" onclick="closeModal('pdf-modal')">×</button>
+      </div>
+      <div id="pm-viewer" class="pdf-embed-box"></div>
+      <p id="pm-desc" class="card-desc" style="margin-bottom: 1rem;"></p>
+      <div style="display:flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span id="pm-meta" style="font-size:0.83rem; color:var(--text-muted);"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="pm-share-btn" class="btn ghost">🔗 کپی لینک</button>
+          <a id="pm-dl-link" href="#" target="_blank" rel="noopener noreferrer" class="btn solid">📥 دانلود مستقیم فایل</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================================
+       MODAL: INSTALL AS APP (PWA GUIDE)
+       ============================================================== -->
+  <div id="install-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('install-modal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📲 نصب پورتال روی صفحه اصلی گوشی</h3>
+        <button class="close-btn" onclick="closeModal('install-modal')">×</button>
+      </div>
+      <p class="card-desc" style="margin-bottom: 1rem;">
+        می‌توانید سایت کلاس را بدون نیاز به دانلود از بازار یا اپ‌استور، مثل یک اپلیکیشن با آیکون اختصاصی روی صفحه گوشی خود اضافه کنید:
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="today-item" style="flex-direction:column; align-items:flex-start; gap:4px;">
+          <strong>🤖 گوشی‌های اندروید (Chrome)</strong>
+          <span style="font-size:0.84rem; color:var(--text-secondary);">روی سه‌نقطه بالا سمت راست مرورگر بزنید ← گزینه <strong>Add to Home screen</strong> (افزودن به صفحه اصلی) را بزنید و تایید کنید.</span>
+        </div>
+        <div class="today-item" style="flex-direction:column; align-items:flex-start; gap:4px;">
+          <strong>🍎 آیفون و آیپد (Safari)</strong>
+          <span style="font-size:0.84rem; color:var(--text-secondary);">روی دکمه اشتراک‌گذاری پایین صفحه (مربع با فلش به بالا) بزنید ← گزینه <strong>Add to Home Screen</strong> را انتخاب کنید.</span>
+        </div>
+      </div>
+      <button id="pwa-native-install-btn" class="btn solid" style="width:100%; margin-top:1rem; display:none;" onclick="triggerPwaInstall()">نصب فوری روی دستگاه</button>
     </div>
   </div>
 
@@ -1283,8 +1483,8 @@
         <button class="close-btn" onclick="closeModal('login-modal')">×</button>
       </div>
       <form onsubmit="submitAdminLogin(event)">
-        <div id="login-demo-hint" style="display:none; padding:10px 12px; border-radius:10px; background:rgba(6,182,212,0.12); font-size:0.83rem; margin-bottom:1rem;">
-          در حالت پیش‌نمایش محلی، با هر ایمیل و رمز <code>admin123</code> می‌توانید پنل را تست کنید. پس از اتصال Supabase، با ایمیل و رمزی که آنجا ساختید وارد شوید.
+        <div id="login-demo-hint" style="display:none; padding:10px 12px; border-radius:10px; background:var(--accent-soft); font-size:0.83rem; margin-bottom:1rem;">
+          در حالت پیش‌نمایش محلی، با هر ایمیل و رمز <code>admin123</code> می‌توانید تست کنید.
         </div>
         <div class="form-group" style="margin-bottom: 0.9rem;">
           <label>ایمیل ادمین</label>
@@ -1301,48 +1501,54 @@
   </div>
 
   <!-- ==============================================================
-       MODAL: ADMIN ADD CONTENT
+       MODAL: ADMIN ADD / EDIT CONTENT
        ============================================================== -->
   <div id="admin-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('admin-modal')">
     <div class="modal wide">
       <div class="modal-header">
-        <h3>🛠️ پنل ادمین — افزودن محتوای جدید</h3>
+        <h3 id="admin-modal-title">🛠️ پنل ادمین — افزودن محتوای جدید</h3>
         <button class="close-btn" onclick="closeModal('admin-modal')">×</button>
       </div>
 
       <div class="pills" id="admin-tab-pills">
-        <button type="button" class="pill active" onclick="switchAdminTab('announcements')">📢 اطلاعیه</button>
+        <button type="button" class="pill active" onclick="switchAdminTab('announcements')">📢 اطلاعیه / امتحان</button>
         <button type="button" class="pill" onclick="switchAdminTab('videos')">🎬 ویدیو کلاس</button>
         <button type="button" class="pill" onclick="switchAdminTab('schedule')">📅 برنامه هفتگی</button>
         <button type="button" class="pill" onclick="switchAdminTab('labs')">🔬 کلاس عملی</button>
         <button type="button" class="pill" onclick="switchAdminTab('resources')">📚 جزوه / فایل</button>
       </div>
 
-      <!-- Form: Announcement -->
+      <!-- Form: Announcement & Exam Countdown -->
       <form id="form-announcements" class="admin-form" onsubmit="saveItem(event, 'announcements')">
         <div class="form-grid">
           <div class="form-group full">
-            <label>عنوان اطلاعیه *</label>
-            <input name="title" class="form-control" required placeholder="مثلاً: تغییر زمان کلاس فیزیولوژی" />
+            <label>عنوان اطلاعیه یا امتحان *</label>
+            <input name="title" class="form-control" required placeholder="مثلاً: امتحان میان‌ترم فیزیولوژی قلب یا تغییر ساعت کلاس" />
           </div>
           <div class="form-group">
-            <label>اهمیت</label>
-            <select name="priority" class="form-control">
-              <option value="normal">عادی</option>
+            <label>نوع / اهمیت</label>
+            <select name="priority" class="form-control" onchange="toggleExamDateHint(this.value)">
+              <option value="normal">اطلاعیه عادی</option>
               <option value="urgent">فوری و مهم</option>
-              <option value="exam">امتحان / کوییز</option>
+              <option value="exam">امتحان / کوییز (نمایش در روزشمار ⏳)</option>
             </select>
           </div>
           <div class="form-group">
-            <label>تاریخ</label>
-            <input name="date_label" class="form-control" placeholder="مثلاً: ۱۴۰۴/۰۹/۲۵" />
+            <label>تاریخ شمسی (برای روزشمار: ۱۴۰۴/۱۰/۲۰)</label>
+            <div style="display:flex; gap:6px;">
+              <input name="date_label" id="ann-date-label" class="form-control" placeholder="۱۴۰۴/۱۰/۲۰" />
+              <input type="date" id="ann-date-picker" class="form-control" style="width:46px; padding:6px;" title="انتخاب از تقویم میلادی (تبدیل خودکار به شمسی)" onchange="fillJalaliFromPicker(this.value)" />
+            </div>
+          </div>
+          <div id="exam-date-hint" class="form-group full" style="display:none; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); padding:8px 12px; border-radius:10px; font-size:0.81rem; color:#f59e0b;">
+            💡 برای فعال شدن روزشمار خودکار امتحان، تاریخ را با فرمت <code>1404/10/20</code> وارد کنید یا از آیکون تقویم کنارش انتخاب کنید تا خودکار به شمسی تبدیل شود.
           </div>
           <div class="form-group full">
-            <label>متن اطلاعیه *</label>
-            <textarea name="body" class="form-control" required placeholder="جزئیات کامل اطلاعیه..."></textarea>
+            <label>متن توضیحات *</label>
+            <textarea name="body" class="form-control" required placeholder="جزئیات اطلاعیه، بودجه‌بندی امتحان یا مکان برگزاری..."></textarea>
           </div>
         </div>
-        <button type="submit" class="btn solid" style="margin-top: 1rem; width: 100%;">ثبت و انتشار اطلاعیه</button>
+        <button type="submit" class="btn solid admin-submit-btn" style="margin-top: 1rem; width: 100%; padding:11px;">ثبت و انتشار</button>
       </form>
 
       <!-- Form: Videos -->
@@ -1369,7 +1575,7 @@
             <input name="duration" class="form-control" placeholder="مثلاً: ۰۱:۱۰:۰۰" />
           </div>
           <div class="form-group full">
-            <label>لینک ویدیو (آپارات، لینک مستقیم MP4، گوگل درایو یا یوتیوب) *</label>
+            <label>لینک ویدیو (آپارات، گوگل درایو، لینک مستقیم MP4 یا یوتیوب) *</label>
             <input name="video_url" type="url" class="form-control" required placeholder="https://www.aparat.com/v/..." dir="ltr" />
           </div>
           <div class="form-group full">
@@ -1377,7 +1583,7 @@
             <textarea name="description" class="form-control" placeholder="سرفصل‌های تدریس‌شده در این جلسه..."></textarea>
           </div>
         </div>
-        <button type="submit" class="btn solid" style="margin-top: 1rem; width: 100%;">ثبت و انتشار ویدیو</button>
+        <button type="submit" class="btn solid admin-submit-btn" style="margin-top: 1rem; width: 100%; padding:11px;">ثبت و انتشار ویدیو</button>
       </form>
 
       <!-- Form: Schedule -->
@@ -1419,7 +1625,7 @@
             </select>
           </div>
         </div>
-        <button type="submit" class="btn solid" style="margin-top: 1rem; width: 100%;">افزودن به برنامه هفتگی</button>
+        <button type="submit" class="btn solid admin-submit-btn" style="margin-top: 1rem; width: 100%; padding:11px;">ذخیره در برنامه هفتگی</button>
       </form>
 
       <!-- Form: Labs -->
@@ -1434,14 +1640,8 @@
             <input name="course" class="form-control" required list="course-suggestions" placeholder="مثلاً: آناتومی" />
           </div>
           <div class="form-group">
-            <label>گروه *</label>
-            <select name="group_name" class="form-control">
-              <option value="همه گروه‌ها">همه گروه‌ها</option>
-              <option value="گروه A">گروه A</option>
-              <option value="گروه B">گروه B</option>
-              <option value="گروه C">گروه C</option>
-              <option value="گروه D">گروه D</option>
-            </select>
+            <label>گروه (قابل تایپ دلخواه) *</label>
+            <input name="group_name" class="form-control" required list="group-suggestions" placeholder="مثلاً: گروه A یا گروه ۱" />
           </div>
           <div class="form-group">
             <label>روز و تاریخ *</label>
@@ -1460,7 +1660,7 @@
             <textarea name="notes" class="form-control" placeholder="مثلاً: روپوش سفید، دستکش، اطلس نتر..."></textarea>
           </div>
         </div>
-        <button type="submit" class="btn solid" style="margin-top: 1rem; width: 100%;">ثبت کلاس عملی</button>
+        <button type="submit" class="btn solid admin-submit-btn" style="margin-top: 1rem; width: 100%; padding:11px;">ذخیره کلاس عملی</button>
       </form>
 
       <!-- Form: Resources -->
@@ -1485,15 +1685,15 @@
             </select>
           </div>
           <div class="form-group full">
-            <label>لینک دانلود فایل (گوگل درایو، پیکوفایل، ابر آروان و...) *</label>
-            <input name="file_url" type="url" class="form-control" required placeholder="https://drive.google.com/..." dir="ltr" />
+            <label>لینک گوگل درایو یا لینک مستقیم فایل (پشتیبانی از پیش‌نمایش PDF داخل سایت) *</label>
+            <input name="file_url" type="url" class="form-control" required placeholder="https://drive.google.com/file/d/.../view" dir="ltr" />
           </div>
           <div class="form-group full">
             <label>توضیحات</label>
             <textarea name="description" class="form-control" placeholder="توضیح کوتاه درباره محتوای فایل..."></textarea>
           </div>
         </div>
-        <button type="submit" class="btn solid" style="margin-top: 1rem; width: 100%;">ثبت و انتشار جزوه</button>
+        <button type="submit" class="btn solid admin-submit-btn" style="margin-top: 1rem; width: 100%; padding:11px;">ذخیره جزوه / فایل</button>
       </form>
 
       <datalist id="course-suggestions">
@@ -1504,8 +1704,21 @@
         <option value="جنین‌شناسی"></option>
         <option value="ایمونولوژی"></option>
         <option value="میکروب‌شناسی"></option>
+        <option value="نوروفیزیولوژی"></option>
         <option value="زبان تخصصی پزشکی"></option>
         <option value="دروس عمومی"></option>
+      </datalist>
+
+      <datalist id="group-suggestions">
+        <option value="همه گروه‌ها"></option>
+        <option value="گروه A"></option>
+        <option value="گروه B"></option>
+        <option value="گروه C"></option>
+        <option value="گروه D"></option>
+        <option value="گروه ۱"></option>
+        <option value="گروه ۲"></option>
+        <option value="گروه ۳"></option>
+        <option value="گروه ۴"></option>
       </datalist>
     </div>
   </div>
@@ -1513,6 +1726,47 @@
   <div id="toast"></div>
 
   <script>
+    // =================================================================
+    // PWA MANIFEST INJECTION (STANDALONE APP MODE)
+    // =================================================================
+    (function injectManifest() {
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%2307111f'/%3E%3Cpath d='M64 272h82l42-116 64 224 48-144 32 36h116' fill='none' stroke='url(%23g)' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+        const manifest = {
+          name: "پزشکی مهر ۱۴۰۴ شاهرود",
+          short_name: "پزشکی ۱۴۰۴",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#060e1a",
+          theme_color: "#060e1a",
+          dir: "rtl",
+          lang: "fa",
+          icons: [{ src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('pwa-native-install-btn');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      closeModal('install-modal');
+    }
+
     // =================================================================
     // CONFIGURATION & STATE
     // =================================================================
@@ -1522,13 +1776,14 @@
       !CFG.SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
       !CFG.SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
 
-    const sb = IS_SUPABASE_CONFIGURED
+    const sb = (IS_SUPABASE_CONFIGURED && window.supabase)
       ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY)
       : null;
 
+    const CACHE_KEY = 'med1404_portal_cache_v2';
     const DAY_ORDER = { 'شنبه': 1, 'یکشنبه': 2, 'دوشنبه': 3, 'سه‌شنبه': 4, 'چهارشنبه': 5, 'پنج‌شنبه': 6 };
     const DAYS_LIST = ['همه روزها', 'شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه'];
-    const GROUPS_LIST = ['همه گروه‌ها', 'گروه A', 'گروه B', 'گروه C', 'گروه D'];
+    const JS_WEEKDAY_TO_FA = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'];
     const PAGE_TITLES = {
       dashboard: 'داشبورد و اطلاعیه‌ها',
       videos: 'ویدیوهای ضبط‌شده کلاس‌ها',
@@ -1539,27 +1794,21 @@
 
     const DEMO_DEFAULT_DATA = {
       announcements: [
-        { id: 1, title: 'خوش آمدید به پورتال پزشکی مهر ۱۴۰۴ شاهرود', body: 'از این پس تمام ویدیوهای ضبط‌شده، برنامه هفتگی، برنامه کلاس‌های عملی و جزوات به صورت منظم اینجا قرار می‌گیرد.', priority: 'normal', date_label: '۱۴۰۴/۰۹/۲۴' },
-        { id: 2, title: 'یادآوری روپوش سفید در سالن تشریح', body: 'هم‌کلاسی‌های عزیز، حضور در جلسات عملی آناتومی و بافت‌شناسی بدون روپوش سفید مجاز نیست.', priority: 'urgent', date_label: '۱۴۰۴/۰۹/۲۵' }
+        { id: 1, title: 'خوش آمدید به پورتال پزشکی مهر ۱۴۰۴ شاهرود', body: 'تمام ویدیوهای ضبط‌شده، برنامه کلاس‌ها، روزشمار امتحانات و جزوات به‌صورت منظم اینجا قرار می‌گیرد.', priority: 'normal', date_label: '۱۴۰۴/۰۹/۲۴' },
+        { id: 2, title: 'امتحان میان‌ترم فیزیولوژی قلب و عروق', body: 'فصول ۹ تا ۱۳ گایتون — سالن امتحانات دانشکده پزشکی ساعت ۱۰ صبح', priority: 'exam', date_label: '۱۴۰۵/۱۰/۱۰' }
       ],
       videos: [
-        { id: 1, title: 'جلسه اول: مقدمه‌ای بر فیزیولوژی قلب و عروق', course: 'فیزیولوژی', professor: 'دکتر رضایی', session_date: '۱۴۰۴/۰۹/۲۰', duration: '۰۱:۱۵:۰۰', video_url: 'https://www.aparat.com/', description: 'مرور پتانسیل عمل عضله قلب و چرخه قلبی طبق گایتون' },
-        { id: 2, title: 'جلسه دوم: آناتومی سر و گردن (استخوان‌های جمجمه)', course: 'آناتومی', professor: 'دکتر محمدی', session_date: '۱۴۰۴/۰۹/۲۲', duration: '۰۰:۵۸:۰۰', video_url: 'https://www.aparat.com/', description: 'بررسی فورامن‌های کف جمجمه و اعصاب عبوری' }
+        { id: 1, title: 'جلسه اول: مقدمه‌ای بر فیزیولوژی قلب و عروق', course: 'فیزیولوژی', professor: 'دکتر رضایی', session_date: '۱۴۰۴/۰۹/۲۰', duration: '۰۱:۱۵:۰۰', video_url: 'https://www.aparat.com/', description: 'مرور پتانسیل عمل عضله قلب و چرخه قلبی طبق گایتون' }
       ],
       schedule: [
         { id: 1, day_name: 'شنبه', day_order: 1, time_range: '۰۸:۰۰ تا ۱۰:۰۰', course: 'آناتومی نظری', professor: 'دکتر محمدی', location: 'کلاس ۱۰۲ دانشکده پزشکی', class_type: 'نظری' },
-        { id: 2, day_name: 'شنبه', day_order: 1, time_range: '۱۰:۱۵ تا ۱۲:۱۵', course: 'فیزیولوژی', professor: 'دکتر رضایی', location: 'سالن آمفی‌تئاتر', class_type: 'نظری' },
-        { id: 3, day_name: 'یکشنبه', day_order: 2, time_range: '۰۸:۰۰ تا ۱۰:۰۰', course: 'بیوشیمی', professor: 'دکتر کریمی', location: 'کلاس ۱۰۵', class_type: 'نظری' },
-        { id: 4, day_name: 'دوشنبه', day_order: 3, time_range: '۱۰:۰۰ تا ۱۲:۰۰', course: 'بافت‌شناسی', professor: 'دکتر حسینی', location: 'کلاس ۱۰۲ دانشکده پزشکی', class_type: 'نظری' }
+        { id: 2, day_name: 'دوشنبه', day_order: 3, time_range: '۱۰:۰۰ تا ۱۲:۰۰', course: 'بافت‌شناسی', professor: 'دکتر حسینی', location: 'کلاس ۱۰۲ دانشکده پزشکی', class_type: 'نظری' }
       ],
       labs: [
-        { id: 1, title: 'تشریح عضلات و اعصاب گردن', course: 'آناتومی', group_name: 'گروه A', day_date: 'دوشنبه ۲۶ آذر', time_range: '۱۳:۳۰ تا ۱۵:۳۰', location: 'سالن تشریح', notes: 'روپوش سفید، دستکش و اطلس نتر همراه داشته باشید' },
-        { id: 2, title: 'تشریح عضلات و اعصاب گردن', course: 'آناتومی', group_name: 'گروه B', day_date: 'سه‌شنبه ۲۷ آذر', time_range: '۱۳:۳۰ تا ۱۵:۳۰', location: 'سالن تشریح', notes: 'روپوش سفید، دستکش و اطلس نتر همراه داشته باشید' },
-        { id: 3, title: 'بررسی لام‌های بافت همبند و اپی‌تلیال', course: 'بافت‌شناسی', group_name: 'همه گروه‌ها', day_date: 'چهارشنبه ۲۸ آذر', time_range: '۱۰:۰۰ تا ۱۲:۰۰', location: 'آزمایشگاه بافت‌شناسی', notes: 'گروه‌بندی داخل آزمایشگاه انجام می‌شود' }
+        { id: 1, title: 'تشریح عضلات و اعصاب گردن', course: 'آناتومی', group_name: 'گروه A', day_date: 'دوشنبه ۲۶ آذر', time_range: '۱۳:۳۰ تا ۱۵:۳۰', location: 'سالن تشریح', notes: 'روپوش سفید و دستکش الزامی است' }
       ],
       resources: [
-        { id: 1, title: 'خلاصه جامع فیزیولوژی قلب (گایتون)', course: 'فیزیولوژی', file_type: 'PDF', file_url: 'https://example.com', description: 'جزوه تایپ‌شده و نکات امتحانی ویژه میان‌ترم' },
-        { id: 2, title: 'اسلایدهای کلاس بیوشیمی متابولیسم کربوهیدرات', course: 'بیوشیمی', file_type: 'پاورپوینت', file_url: 'https://example.com', description: 'فایل ارائه‌شده توسط استاد در کلاس' }
+        { id: 1, title: 'خلاصه جامع فیزیولوژی قلب (گایتون)', course: 'فیزیولوژی', file_type: 'PDF', file_url: 'https://drive.google.com/', description: 'جزوه تایپ‌شده و نکات امتحانی ویژه میان‌ترم' }
       ]
     };
 
@@ -1572,8 +1821,117 @@
       selectedDay: 'همه روزها',
       selectedGroup: 'همه گروه‌ها',
       isAdmin: false,
-      activeAdminTab: 'announcements'
+      activeAdminTab: 'announcements',
+      editingId: null,
+      editingTable: null,
+      isLoading: true
     };
+
+    // =================================================================
+    // JALALI <-> GREGORIAN CONVERSION (FOR EXAM COUNTDOWN)
+    // =================================================================
+    function toEnDigits(str) {
+      return String(str || '')
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    function toFaDigits(str) {
+      return String(str || '').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function div(a, b) { return ~~(a / b); }
+
+    function jalaliToGregorian(jy, jm, jd) {
+      let sal_a, gy, gm, gd, days;
+      jy += 1595;
+      days = -355668 + (365 * jy) + (div(jy, 33) * 8) + div(((jy % 33) + 3), 4) + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+      gy = 400 * div(days, 146097);
+      days %= 146097;
+      if (days > 36524) {
+        gy += 100 * div(--days, 36524);
+        days %= 36524;
+        if (days >= 365) days++;
+      }
+      gy += 4 * div(days, 1461);
+      days %= 1461;
+      if (days > 365) {
+        gy += div((days - 1), 365);
+        days = (days - 1) % 365;
+      }
+      gd = days + 1;
+      sal_a = [0, 31, ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      for (gm = 0; gm < 13 && gd > sal_a[gm]; gm++) gd -= sal_a[gm];
+      return new Date(gy, gm - 1, gd);
+    }
+
+    function gregorianToJalali(gy, gm, gd) {
+      const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+      const gy2 = (gm > 2) ? (gy + 1) : gy;
+      let days = 355666 + (365 * gy) + div((gy2 + 3), 4) - div((gy2 + 99), 100) + div((gy2 + 399), 400) + gd + g_d_m[gm - 1];
+      let jy = -1595 + (33 * div(days, 12053));
+      days %= 12053;
+      jy += 4 * div(days, 1461);
+      days %= 1461;
+      if (days > 365) {
+        jy += div((days - 1), 365);
+        days = (days - 1) % 365;
+      }
+      let jm, jd;
+      if (days < 186) {
+        jm = 1 + div(days, 31);
+        jd = 1 + (days % 31);
+      } else {
+        jm = 7 + div((days - 186), 30);
+        jd = 1 + ((days - 186) % 30);
+      }
+      return [jy, jm, jd];
+    }
+
+    function parseDateFromLabel(label) {
+      const clean = toEnDigits(label).trim();
+      if (!clean) return null;
+      const m = clean.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (!m) return null;
+      const y = parseInt(m[1], 10);
+      const mo = parseInt(m[2], 10);
+      const d = parseInt(m[3], 10);
+      if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+      if (y >= 1300 && y <= 1500) {
+        return jalaliToGregorian(y, mo, d);
+      }
+      if (y >= 2020 && y <= 2100) {
+        return new Date(y, mo - 1, d);
+      }
+      return null;
+    }
+
+    function fillJalaliFromPicker(isoVal) {
+      if (!isoVal) return;
+      const parts = isoVal.split('-').map(Number);
+      if (parts.length !== 3) return;
+      const [jy, jm, jd] = gregorianToJalali(parts[0], parts[1], parts[2]);
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('ann-date-label').value = toFaDigits(`${jy}/${pad(jm)}/${pad(jd)}`);
+    }
+
+    function toggleExamDateHint(val) {
+      const hint = document.getElementById('exam-date-hint');
+      if (hint) hint.style.display = val === 'exam' ? 'block' : 'none';
+    }
+
+    function getTodayPersianInfo() {
+      const now = new Date();
+      const weekday = JS_WEEKDAY_TO_FA[now.getDay()];
+      let formattedDate = '';
+      try {
+        formattedDate = new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+      } catch (e) {
+        const [jy, jm, jd] = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+        formattedDate = `${weekday} ${toFaDigits(jy)}/${toFaDigits(jm)}/${toFaDigits(jd)}`;
+      }
+      return { weekday, formattedDate, now };
+    }
 
     // =================================================================
     // WELCOME MOTION GRAPHICS (ECG + PARTICLE NETWORK)
@@ -1588,33 +1946,29 @@
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
-        particles = Array.from({ length: Math.min(55, Math.floor(w / 24)) }, () => ({
+        particles = Array.from({ length: Math.min(48, Math.floor(w / 28)) }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.55,
-          vy: (Math.random() - 0.5) * 0.55,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
           r: Math.random() * 2 + 1
         }));
       }
-
       resize();
       window.addEventListener('resize', resize);
 
-      // Realistic ECG waveform sample function
       function ecgWave(phase) {
         const p = ((phase % 1) + 1) % 1;
-        if (p > 0.10 && p < 0.18) return -Math.sin(((p - 0.10) / 0.08) * Math.PI) * 12; // P wave
-        if (p > 0.24 && p < 0.27) return Math.sin(((p - 0.24) / 0.03) * Math.PI) * 14;   // Q dip
-        if (p >= 0.27 && p < 0.31) return -Math.sin(((p - 0.27) / 0.04) * Math.PI) * 78; // R spike
-        if (p >= 0.31 && p < 0.35) return Math.sin(((p - 0.31) / 0.04) * Math.PI) * 26;  // S dip
-        if (p > 0.44 && p < 0.58) return -Math.sin(((p - 0.44) / 0.14) * Math.PI) * 20; // T wave
+        if (p > 0.10 && p < 0.18) return -Math.sin(((p - 0.10) / 0.08) * Math.PI) * 12;
+        if (p > 0.24 && p < 0.27) return Math.sin(((p - 0.24) / 0.03) * Math.PI) * 14;
+        if (p >= 0.27 && p < 0.31) return -Math.sin(((p - 0.27) / 0.04) * Math.PI) * 76;
+        if (p >= 0.31 && p < 0.35) return Math.sin(((p - 0.31) / 0.04) * Math.PI) * 24;
+        if (p > 0.44 && p < 0.58) return -Math.sin(((p - 0.44) / 0.14) * Math.PI) * 19;
         return 0;
       }
 
       function draw() {
         ctx.clearRect(0, 0, w, h);
-
-        // Floating molecular/medical network particles
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.x += p.vx; p.y += p.vy;
@@ -1623,28 +1977,26 @@
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
           ctx.fill();
 
           for (let j = i + 1; j < particles.length; j++) {
             const p2 = particles[j];
             const d = Math.hypot(p.x - p2.x, p.y - p2.y);
-            if (d < 130) {
+            if (d < 125) {
               ctx.beginPath();
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - d / 130) * 0.16})`;
+              ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - d / 125) * 0.15})`;
               ctx.lineWidth = 1;
               ctx.stroke();
             }
           }
         }
 
-        // Live glowing ECG line across the background
         const baseY = h * 0.56;
         const cycleLen = 280;
-        ecgOffset += 2.3;
-
+        ecgOffset += 2.2;
         const grad = ctx.createLinearGradient(0, 0, w, 0);
         grad.addColorStop(0, 'rgba(6, 182, 212, 0.05)');
         grad.addColorStop(0.5, 'rgba(34, 211, 238, 0.85)');
@@ -1653,15 +2005,13 @@
         ctx.save();
         ctx.beginPath();
         for (let x = 0; x <= w; x += 3) {
-          const phase = (x - ecgOffset) / cycleLen;
-          const y = baseY + ecgWave(phase);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          const y = baseY + ecgWave((x - ecgOffset) / cycleLen);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.4;
+        ctx.lineWidth = 2.3;
         ctx.shadowColor = '#22d3ee';
-        ctx.shadowBlur = 14;
+        ctx.shadowBlur = 12;
         ctx.stroke();
         ctx.restore();
 
@@ -1686,11 +2036,11 @@
       setTimeout(() => {
         el.classList.remove('active', 'fade-out');
         cancelAnimationFrame(animFrameId);
-      }, 650);
+      }, 550);
     }
 
     // =================================================================
-    // ACCESS GATE (OPTIONAL)
+    // ACCESS GATE
     // =================================================================
     function checkClassGate() {
       const code = (CFG.CLASS_ACCESS_CODE || '').trim();
@@ -1713,26 +2063,68 @@
     }
 
     function maybeAutoShowWelcome() {
-      const isLandscape = window.innerWidth > window.innerHeight && window.innerWidth >= 700;
+      const isLandscape = window.innerWidth > window.innerHeight && window.innerWidth >= 720;
       const seen = sessionStorage.getItem('med1404_intro_seen');
-      if (isLandscape && !seen) {
+      if (isLandscape && !seen && !window.location.hash) {
         openWelcomeScreen();
       }
     }
 
     // =================================================================
-    // DATA LAYER (SUPABASE OR LOCAL DEMO FALLBACK)
+    // DATA LAYER: INSTANT CACHE + BACKGROUND SUPABASE SYNC + SKELETON
     // =================================================================
+    function readCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) { return null; }
+    }
+
+    function writeCache() {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          announcements: state.announcements,
+          videos: state.videos,
+          schedule: state.schedule,
+          labs: state.labs,
+          resources: state.resources,
+          ts: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function renderSkeletons() {
+      const skelCard = `
+        <div class="skeleton-card">
+          <div class="skel-line" style="width:35%;"></div>
+          <div class="skel-line" style="width:82%; height:18px;"></div>
+          <div class="skel-line" style="width:65%;"></div>
+          <div class="skel-line" style="width:100%; height:34px; margin-top:6px;"></div>
+        </div>`;
+      ['announcements-list', 'videos-list', 'labs-list', 'resources-list'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = skelCard + skelCard + skelCard;
+      });
+      const sch = document.getElementById('schedule-container');
+      if (sch) sch.innerHTML = `<div class="cards-grid">${skelCard}${skelCard}</div>`;
+    }
+
+    function setSyncing(flag) {
+      const dot = document.getElementById('sync-dot');
+      if (dot) dot.classList.toggle('syncing', flag);
+    }
+
     function loadLocalDemo() {
       try {
-        const saved = localStorage.getItem('med1404_local_demo_v1');
+        const saved = localStorage.getItem('med1404_local_demo_v2');
         if (saved) return JSON.parse(saved);
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEMO_DEFAULT_DATA));
     }
 
     function saveLocalDemo() {
-      localStorage.setItem('med1404_local_demo_v1', JSON.stringify({
+      localStorage.setItem('med1404_local_demo_v2', JSON.stringify({
         announcements: state.announcements,
         videos: state.videos,
         schedule: state.schedule,
@@ -1741,8 +2133,8 @@
       }));
     }
 
-    async function loadAllData() {
-      if (!IS_SUPABASE_CONFIGURED) {
+    async function loadAllData(showRefreshToast = false) {
+      if (!IS_SUPABASE_CONFIGURED || !sb) {
         document.getElementById('demo-banner').classList.add('show');
         const demo = loadLocalDemo();
         state.announcements = demo.announcements || [];
@@ -1750,10 +2142,27 @@
         state.schedule = demo.schedule || [];
         state.labs = demo.labs || [];
         state.resources = demo.resources || [];
+        state.isLoading = false;
         renderAll();
         return;
       }
 
+      // 1. Instant Cache Hydration
+      const cached = readCache();
+      if (cached && state.isLoading) {
+        state.announcements = cached.announcements || [];
+        state.videos = cached.videos || [];
+        state.schedule = cached.schedule || [];
+        state.labs = cached.labs || [];
+        state.resources = cached.resources || [];
+        state.isLoading = false;
+        renderAll();
+      } else if (state.isLoading) {
+        renderSkeletons();
+      }
+
+      // 2. Live Background Sync from Supabase
+      setSyncing(true);
       try {
         const [a, v, s, l, r] = await Promise.all([
           sb.from('announcements').select('*').order('created_at', { ascending: false }),
@@ -1772,18 +2181,34 @@
         state.schedule = s.data || [];
         state.labs = l.data || [];
         state.resources = r.data || [];
+        state.isLoading = false;
+
+        writeCache();
         renderAll();
+        if (showRefreshToast) showToast('اطلاعات سایت به‌روزرسانی شد ✅');
       } catch (err) {
         console.error(err);
-        showToast('خطا در اتصال به دیتابیس آنلاین. اینترنت یا تنظیمات config.js را بررسی کنید.');
+        state.isLoading = false;
+        if (!cached) {
+          renderAll();
+          showToast('خطا در اتصال به دیتابیس آنلاین. اینترنت را بررسی کنید.');
+        } else if (showRefreshToast) {
+          showToast('اتصال برقرار نشد؛ نسخه ذخیره‌شده نمایش داده می‌شود.');
+        }
+      } finally {
+        setSyncing(false);
       }
+    }
+
+    function manualRefresh() {
+      loadAllData(true);
     }
 
     // =================================================================
     // AUTHENTICATION (ADMIN PANEL)
     // =================================================================
     async function checkAdminSession() {
-      if (!IS_SUPABASE_CONFIGURED) {
+      if (!IS_SUPABASE_CONFIGURED || !sb) {
         setAdminUI(sessionStorage.getItem('med1404_demo_admin') === '1');
         return;
       }
@@ -1804,7 +2229,7 @@
       if (isAdmin) {
         sBtn.classList.remove('primary'); sBtn.classList.add('admin-active');
         tBtn.classList.remove('primary'); tBtn.classList.add('admin-active');
-        sLbl.textContent = 'افزودن محتوا (ادمین)';
+        sLbl.textContent = '+ افزودن محتوا (ادمین)';
         tLbl.textContent = '+ افزودن';
       } else {
         sBtn.classList.add('primary'); sBtn.classList.remove('admin-active');
@@ -1812,7 +2237,7 @@
         sLbl.textContent = 'ورود ادمین';
         tLbl.textContent = 'پنل ادمین';
       }
-      renderAll();
+      if (!state.isLoading) renderAll();
     }
 
     function handleAdminButton() {
@@ -1820,7 +2245,7 @@
         openAdminAddModal();
       } else {
         document.getElementById('login-error').textContent = '';
-        document.getElementById('login-demo-hint').style.display = IS_SUPABASE_CONFIGURED ? 'none' : 'block';
+        document.getElementById('login-demo-hint').style.display = (IS_SUPABASE_CONFIGURED && sb) ? 'none' : 'block';
         openModal('login-modal');
       }
     }
@@ -1833,7 +2258,7 @@
       const btn = document.getElementById('login-submit-btn');
       errEl.textContent = '';
 
-      if (!IS_SUPABASE_CONFIGURED) {
+      if (!IS_SUPABASE_CONFIGURED || !sb) {
         if (password === 'admin123') {
           sessionStorage.setItem('med1404_demo_admin', '1');
           setAdminUI(true);
@@ -1852,7 +2277,7 @@
         if (error) throw error;
         setAdminUI(true);
         closeModal('login-modal');
-        showToast('با موفقیت وارد پنل ادمین شدید');
+        showToast('با موفقیت وارد پنل ادمین شدید 🛡️');
       } catch (err) {
         errEl.textContent = 'ایمیل یا رمز عبور اشتباه است.';
       } finally {
@@ -1862,21 +2287,77 @@
     }
 
     async function adminLogout() {
-      if (IS_SUPABASE_CONFIGURED) {
-        await sb.auth.signOut();
-      } else {
-        sessionStorage.removeItem('med1404_demo_admin');
-      }
+      if (IS_SUPABASE_CONFIGURED && sb) await sb.auth.signOut();
+      else sessionStorage.removeItem('med1404_demo_admin');
       setAdminUI(false);
       showToast('از پنل ادمین خارج شدید');
     }
 
     // =================================================================
-    // CRUD OPERATIONS (CREATE & DELETE)
+    // ADMIN CRUD: CREATE, EDIT, DELETE (WITH CUSTOM CONFIRM MODAL)
     // =================================================================
+    let pendingConfirmAction = null;
+
+    function openConfirmModal(message, onConfirm) {
+      document.getElementById('confirm-modal-text').textContent = message;
+      pendingConfirmAction = onConfirm;
+      openModal('confirm-modal');
+    }
+
+    document.getElementById('confirm-modal-ok').addEventListener('click', () => {
+      const fn = pendingConfirmAction;
+      pendingConfirmAction = null;
+      closeModal('confirm-modal');
+      if (typeof fn === 'function') fn();
+    });
+
+    function resetAdminForms() {
+      state.editingId = null;
+      state.editingTable = null;
+      document.querySelectorAll('.admin-form').forEach(f => f.reset());
+      document.getElementById('admin-modal-title').textContent = '🛠️ پنل ادمین — افزودن محتوای جدید';
+      document.getElementById('admin-tab-pills').style.display = 'flex';
+      document.querySelectorAll('.admin-submit-btn').forEach(b => b.textContent = 'ثبت و انتشار');
+      toggleExamDateHint('normal');
+    }
+
     function openAdminAddModal(tabName) {
+      resetAdminForms();
       openModal('admin-modal');
       switchAdminTab(tabName || state.activeAdminTab || 'announcements');
+    }
+
+    function openAdminAddExam() {
+      resetAdminForms();
+      openModal('admin-modal');
+      switchAdminTab('announcements');
+      const form = document.getElementById('form-announcements');
+      form.elements['priority'].value = 'exam';
+      toggleExamDateHint('exam');
+    }
+
+    function openAdminEditModal(table, id) {
+      const item = (state[table] || []).find(x => x.id === id);
+      if (!item) return;
+      resetAdminForms();
+      state.editingId = id;
+      state.editingTable = table;
+      openModal('admin-modal');
+      switchAdminTab(table);
+      document.getElementById('admin-tab-pills').style.display = 'none';
+      document.getElementById('admin-modal-title').textContent = '✏️ ویرایش مورد انتخاب‌شده';
+
+      const form = document.getElementById('form-' + table);
+      if (form) {
+        Object.keys(item).forEach(key => {
+          if (form.elements[key]) {
+            form.elements[key].value = item[key] || '';
+          }
+        });
+        const submitBtn = form.querySelector('.admin-submit-btn');
+        if (submitBtn) submitBtn.textContent = 'ذخیره تغییرات ✏️';
+        if (table === 'announcements') toggleExamDateHint(item.priority);
+      }
     }
 
     function switchAdminTab(tabName) {
@@ -1902,52 +2383,146 @@
         payload.day_order = DAY_ORDER[payload.day_name] || 1;
       }
 
-      if (!IS_SUPABASE_CONFIGURED) {
-        payload.id = Date.now();
-        state[table].unshift(payload);
-        if (table === 'schedule') {
-          state.schedule.sort((a, b) => (a.day_order - b.day_order) || a.time_range.localeCompare(b.time_range));
-        }
-        saveLocalDemo();
-        form.reset();
-        closeModal('admin-modal');
-        renderAll();
-        showToast('ذخیره شد (حالت آزمایشی محلی)');
-        return;
-      }
+      const isEdit = state.editingId !== null && state.editingTable === table;
+      const submitBtn = form.querySelector('.admin-submit-btn');
+      const prevText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'در حال ذخیره...'; }
 
       try {
-        const { error } = await sb.from(table).insert([payload]);
-        if (error) throw error;
-        form.reset();
+        if (!IS_SUPABASE_CONFIGURED || !sb) {
+          if (isEdit) {
+            state[table] = state[table].map(item => item.id === state.editingId ? { ...item, ...payload } : item);
+          } else {
+            payload.id = Date.now();
+            state[table].unshift(payload);
+          }
+          if (table === 'schedule') {
+            state.schedule.sort((a, b) => (a.day_order - b.day_order) || a.time_range.localeCompare(b.time_range));
+          }
+          saveLocalDemo();
+          closeModal('admin-modal');
+          renderAll();
+          showToast(isEdit ? 'تغییرات ذخیره شد ✏️' : 'ذخیره شد ✅');
+          return;
+        }
+
+        let res;
+        if (isEdit) {
+          res = await sb.from(table).update(payload).eq('id', state.editingId);
+        } else {
+          res = await sb.from(table).insert([payload]);
+        }
+        if (res.error) throw res.error;
+
         closeModal('admin-modal');
-        await loadAllData();
-        showToast('با موفقیت در سایت منتشر شد ✅');
+        await loadAllData(false);
+        showToast(isEdit ? 'تغییرات با موفقیت ثبت شد ✏️' : 'با موفقیت منتشر شد ✅');
       } catch (err) {
         console.error(err);
         showToast('خطا در ذخیره‌سازی: ' + (err.message || 'دسترسی نامعتبر'));
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevText; }
       }
     }
 
-    async function deleteItem(table, id) {
-      if (!confirm('آیا از حذف این مورد مطمئن هستید؟')) return;
+    function deleteItem(table, id) {
+      openConfirmModal('آیا از حذف این مورد مطمئن هستید؟', async () => {
+        if (!IS_SUPABASE_CONFIGURED || !sb) {
+          state[table] = state[table].filter(item => item.id !== id);
+          saveLocalDemo();
+          renderAll();
+          showToast('حذف شد 🗑️');
+          return;
+        }
 
-      if (!IS_SUPABASE_CONFIGURED) {
-        state[table] = state[table].filter(item => item.id !== id);
-        saveLocalDemo();
-        renderAll();
-        showToast('حذف شد');
-        return;
+        try {
+          const { error } = await sb.from(table).delete().eq('id', id);
+          if (error) throw error;
+          await loadAllData(false);
+          showToast('با موفقیت حذف شد 🗑️');
+        } catch (err) {
+          console.error(err);
+          showToast('خطا در حذف مورد');
+        }
+      });
+    }
+
+    // =================================================================
+    // GOOGLE DRIVE & VIDEO URL HELPERS + SHARE / DEEP LINKS
+    // =================================================================
+    function extractGoogleDriveId(url) {
+      const u = (url || '').trim();
+      let m = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      if (m) return m[1];
+      m = u.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
+      if (m) return m[1];
+      return null;
+    }
+
+    function getDirectDownloadUrl(url) {
+      const gId = extractGoogleDriveId(url);
+      if (gId) return `https://drive.google.com/uc?export=download&id=${gId}`;
+      return url;
+    }
+
+    function getEmbedPreviewUrl(url) {
+      const u = (url || '').trim();
+      const gId = extractGoogleDriveId(u);
+      if (gId) return `https://drive.google.com/file/d/${gId}/preview`;
+      if (/docs\.google\.com\/(document|presentation|spreadsheets)\/d\//i.test(u)) {
+        return u.replace(/\/(edit|view).*$/i, '/preview');
       }
+      if (/\.pdf(\?.*)?$/i.test(u)) {
+        return u;
+      }
+      return null;
+    }
 
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
       try {
-        const { error } = await sb.from(table).delete().eq('id', id);
-        if (error) throw error;
-        await loadAllData();
-        showToast('با موفقیت حذف شد 🗑️');
-      } catch (err) {
-        console.error(err);
-        showToast('خطا در حذف مورد');
+        document.execCommand('copy');
+        showToast('لینک مستقیم کپی شد 🔗');
+      } catch (e) {
+        showToast('امکان کپی خودکار نبود.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    async function shareItem(type, id) {
+      const list = type === 'video' ? state.videos : state.resources;
+      const found = list.find(x => x.id === id);
+      const title = found ? found.title : 'پورتال پزشکی مهر ۱۴۰۴ شاهرود';
+      const baseUrl = window.location.origin + window.location.pathname;
+      const deepUrl = `${baseUrl}#${type}-${id}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: title, text: `${title} — پزشکی مهر ۱۴۰۴ شاهرود`, url: deepUrl });
+          return;
+        } catch (e) {}
+      }
+      copyTextFallback(deepUrl);
+    }
+
+    function handleDeepLinkHash() {
+      const h = (window.location.hash || '').replace('#', '');
+      if (!h) return;
+      const m = h.match(/^(video|res)-(\d+)$/);
+      if (!m) return;
+      const type = m[1];
+      const id = Number(m[2]);
+      if (type === 'video' && state.videos.some(v => v.id === id)) {
+        switchSection('videos');
+        openVideoModal(id);
+      } else if (type === 'res' && state.resources.some(r => r.id === id)) {
+        switchSection('resources');
+        openResourcePreview(id);
       }
     }
 
@@ -1964,14 +2539,26 @@
     }
 
     function renderAll() {
-      document.getElementById('stat-videos').textContent = state.videos.length;
-      document.getElementById('stat-schedule').textContent = state.schedule.length;
-      document.getElementById('stat-labs').textContent = state.labs.length;
-      document.getElementById('stat-resources').textContent = state.resources.length;
+      const today = getTodayPersianInfo();
+      document.getElementById('hero-today-date').textContent = '📅 ' + today.formattedDate;
+      document.getElementById('widget-today-weekday').textContent = today.weekday;
+
+      document.getElementById('stat-videos').textContent = toFaDigits(state.videos.length);
+      document.getElementById('stat-schedule').textContent = toFaDigits(state.schedule.length);
+      document.getElementById('stat-labs').textContent = toFaDigits(state.labs.length);
+      document.getElementById('stat-resources').textContent = toFaDigits(state.resources.length);
+
+      document.getElementById('nav-c-ann').textContent = toFaDigits(state.announcements.length);
+      document.getElementById('nav-c-vid').textContent = toFaDigits(state.videos.length);
+      document.getElementById('nav-c-sch').textContent = toFaDigits(state.schedule.length);
+      document.getElementById('nav-c-lab').textContent = toFaDigits(state.labs.length);
+      document.getElementById('nav-c-res').textContent = toFaDigits(state.resources.length);
 
       populateCourseFilter('video-course-filter', state.videos);
       populateCourseFilter('res-course-filter', state.resources);
 
+      renderTodayWidget(today.weekday);
+      renderExamCountdown();
       renderAnnouncements();
       renderVideos();
       renderSchedulePills();
@@ -1979,6 +2566,86 @@
       renderLabPills();
       renderLabs();
       renderResources();
+    }
+
+    function renderTodayWidget(weekday) {
+      const el = document.getElementById('today-classes-list');
+      const todayTheory = state.schedule.filter(s => s.day_name === weekday);
+      const todayLabs = state.labs.filter(l => (l.day_date || '').includes(weekday));
+
+      if (!todayTheory.length && !todayLabs.length) {
+        el.innerHTML = `<div style="text-align:center; padding:1.2rem 0.5rem; color:var(--text-muted); font-size:0.86rem;">🎉 برای امروز (${esc(weekday)}) کلاسی ثبت نشده است.</div>`;
+        return;
+      }
+
+      const itemsHtml = [
+        ...todayTheory.map(s => `
+          <div class="today-item">
+            <span class="today-time">${esc(s.time_range)}</span>
+            <div class="today-info">
+              <strong>${esc(s.course)} <span class="badge" style="margin-right:4px;">${esc(s.class_type || 'نظری')}</span></strong>
+              <span>${[s.professor, s.location].filter(Boolean).map(esc).join(' • ') || 'کلاس هفتگی'}</span>
+            </div>
+          </div>`),
+        ...todayLabs.map(l => `
+          <div class="today-item" style="border-right:3px solid var(--accent-2);">
+            <span class="today-time">${esc(l.time_range)}</span>
+            <div class="today-info">
+              <strong>🔬 ${esc(l.title)} <span class="badge green" style="margin-right:4px;">${esc(l.group_name)}</span></strong>
+              <span>${[l.course, l.location].filter(Boolean).map(esc).join(' • ')}</span>
+            </div>
+          </div>`)
+      ];
+      el.innerHTML = itemsHtml.join('');
+    }
+
+    function renderExamCountdown() {
+      const el = document.getElementById('exam-countdown-list');
+      const exams = state.announcements.filter(a => a.priority === 'exam');
+
+      if (!exams.length) {
+        el.innerHTML = `<div style="text-align:center; padding:1.2rem 0.5rem; color:var(--text-muted); font-size:0.86rem;">فعلاً امتحان یا کوییزی ثبت نشده است.</div>`;
+        return;
+      }
+
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+
+      const enriched = exams.map(ex => {
+        const dt = parseDateFromLabel(ex.date_label);
+        let diffDays = null;
+        if (dt) {
+          dt.setHours(0, 0, 0, 0);
+          diffDays = Math.round((dt - todayStart) / 86400000);
+        }
+        return { ...ex, diffDays };
+      }).sort((a, b) => {
+        const rank = x => x.diffDays === null ? 9999 : (x.diffDays < 0 ? 100000 - x.diffDays : x.diffDays);
+        return rank(a) - rank(b);
+      });
+
+      el.innerHTML = enriched.slice(0, 5).map(ex => {
+        let pillText = ex.date_label ? esc(ex.date_label) : 'تاریخ نامشخص';
+        let extraCls = '';
+        if (ex.diffDays !== null) {
+          if (ex.diffDays === 0) { pillText = '🔥 امروز!'; extraCls = 'soon'; }
+          else if (ex.diffDays === 1) { pillText = '⚡ فردا!'; extraCls = 'soon'; }
+          else if (ex.diffDays > 1 && ex.diffDays <= 5) { pillText = `${toFaDigits(ex.diffDays)} روز مانده`; extraCls = 'soon'; }
+          else if (ex.diffDays > 5) { pillText = `${toFaDigits(ex.diffDays)} روز مانده`; }
+          else { pillText = 'برگزار شده'; extraCls = 'past'; }
+        }
+        return `
+          <div class="exam-item ${extraCls}">
+            <div style="min-width:0; flex:1;">
+              <strong style="display:block; font-size:0.9rem; line-height:1.4;">${esc(ex.title)}</strong>
+              <span style="font-size:0.78rem; color:var(--text-secondary);">${ex.date_label ? '📅 ' + esc(ex.date_label) : ''} ${ex.body ? '• ' + esc(ex.body.slice(0, 52)) + (ex.body.length > 52 ? '...' : '') : ''}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="countdown-pill">${pillText}</span>
+              ${state.isAdmin ? `<button class="btn btn-sm edit" onclick="openAdminEditModal('announcements', ${ex.id})" title="ویرایش">✏️</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function populateCourseFilter(selectId, items) {
@@ -2007,11 +2674,15 @@
           <article class="card">
             <div class="card-top">
               <span class="badge ${p.cls}">${p.label}</span>
-              ${item.date_label ? `<span style="font-size:0.78rem; color:var(--text-muted);">${esc(item.date_label)}</span>` : ''}
+              ${item.date_label ? `<span style="font-size:0.77rem; color:var(--text-muted);">${esc(item.date_label)}</span>` : ''}
             </div>
             <h4 class="card-title">${esc(item.title)}</h4>
             <p class="card-desc">${esc(item.body)}</p>
-            ${state.isAdmin ? `<div class="card-actions"><button class="btn btn-sm danger" onclick="deleteItem('announcements', ${item.id})">حذف</button></div>` : ''}
+            ${state.isAdmin ? `
+              <div class="card-actions" style="margin-top:auto;">
+                <button class="btn btn-sm edit" onclick="openAdminEditModal('announcements', ${item.id})">✏️ ویرایش</button>
+                <button class="btn btn-sm danger" onclick="deleteItem('announcements', ${item.id})">حذف</button>
+              </div>` : ''}
           </article>
         `;
       }).join('');
@@ -2036,7 +2707,7 @@
         <article class="card">
           <div class="card-top">
             <span class="badge">${esc(v.course)}</span>
-            ${v.duration ? `<span style="font-size:0.78rem; color:var(--text-muted);">⏱ ${esc(v.duration)}</span>` : ''}
+            ${v.duration ? `<span style="font-size:0.77rem; color:var(--text-muted);">⏱ ${esc(v.duration)}</span>` : ''}
           </div>
           <h4 class="card-title">${esc(v.title)}</h4>
           ${v.description ? `<p class="card-desc">${esc(v.description)}</p>` : ''}
@@ -2046,7 +2717,10 @@
           </div>
           <div class="card-actions">
             <button class="btn solid" style="flex:1;" onclick="openVideoModal(${v.id})">▶ تماشای ویدیو</button>
-            ${state.isAdmin ? `<button class="btn btn-sm danger" onclick="deleteItem('videos', ${v.id})">حذف</button>` : ''}
+            <button class="btn ghost btn-sm" onclick="shareItem('video', ${v.id})" title="کپی لینک اشتراک‌گذاری">🔗</button>
+            ${state.isAdmin ? `
+              <button class="btn btn-sm edit" onclick="openAdminEditModal('videos', ${v.id})" title="ویرایش">✏️</button>
+              <button class="btn btn-sm danger" onclick="deleteItem('videos', ${v.id})" title="حذف">🗑️</button>` : ''}
           </div>
         </article>
       `).join('');
@@ -2059,25 +2733,28 @@
       document.getElementById('vm-desc').textContent = v.description || '';
       document.getElementById('vm-meta').textContent = [v.course, v.professor, v.session_date].filter(Boolean).join(' • ');
       document.getElementById('vm-ext-link').href = v.video_url;
+      document.getElementById('vm-share-btn').onclick = () => shareItem('video', v.id);
 
       const box = document.getElementById('vm-player');
       const url = (v.video_url || '').trim();
 
-      // Auto-detect Aparat, YouTube, or direct MP4/WebM
       const aparatMatch = url.match(/aparat\.com\/v\/([a-zA-Z0-9_-]+)/i);
       const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/i);
+      const driveId = extractGoogleDriveId(url);
 
       if (aparatMatch) {
         box.innerHTML = `<iframe src="https://www.aparat.com/video/video/embed/videohash/${aparatMatch[1]}/vt/frame" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>`;
       } else if (ytMatch) {
         box.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>`;
+      } else if (driveId) {
+        box.innerHTML = `<iframe src="https://drive.google.com/file/d/${driveId}/preview" allowfullscreen></iframe>`;
       } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
         box.innerHTML = `<video controls playsinline src="${esc(url)}"></video>`;
       } else {
         box.innerHTML = `
           <div style="text-align:center; padding:2rem; color:#cbd5e1;">
             <div style="font-size:2.4rem; margin-bottom:0.6rem;">🎬</div>
-            <p style="font-size:0.9rem; margin-bottom:1rem;">این ویدیو روی سرویس خارجی قرار دارد. برای پخش روی دکمه زیر کلیک کنید.</p>
+            <p style="font-size:0.88rem; margin-bottom:1rem;">برای پخش این ویدیو روی دکمه زیر کلیک کنید.</p>
             <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn solid">پخش / دانلود ویدیو ↗</a>
           </div>`;
       }
@@ -2085,45 +2762,90 @@
     }
 
     function renderSchedulePills() {
+      const todayWeekday = getTodayPersianInfo().weekday;
       document.getElementById('schedule-day-pills').innerHTML = DAYS_LIST.map(day => `
         <button class="pill ${state.selectedDay === day ? 'active' : ''}" onclick="state.selectedDay='${day}'; renderSchedulePills(); renderSchedule();">
-          ${day}
+          ${day}${day === todayWeekday ? ' (امروز)' : ''}
         </button>
       `).join('');
     }
 
     function renderSchedule() {
       const list = state.schedule.filter(s => state.selectedDay === 'همه روزها' || s.day_name === state.selectedDay);
-      const el = document.getElementById('schedule-list');
+      const el = document.getElementById('schedule-container');
       if (!list.length) {
         el.innerHTML = '<div class="empty-state">کلاسی برای این روز ثبت نشده است.</div>';
         return;
       }
-      el.innerHTML = list.map(s => `
-        <div class="schedule-row">
-          <div class="time-chip">${esc(s.time_range)}</div>
-          <div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-              <strong style="font-size:1rem;">${esc(s.course)}</strong>
+
+      const tableRows = list.map(s => `
+        <tr>
+          <td><span class="badge">${esc(s.day_name)}</span></td>
+          <td><span class="time-chip">${esc(s.time_range)}</span></td>
+          <td><strong>${esc(s.course)}</strong></td>
+          <td>${esc(s.professor || '—')}</td>
+          <td>${esc(s.location || '—')}</td>
+          <td><span class="badge green">${esc(s.class_type || 'نظری')}</span></td>
+          ${state.isAdmin ? `
+            <td style="white-space:nowrap;">
+              <button class="btn btn-sm edit" onclick="openAdminEditModal('schedule', ${s.id})">✏️</button>
+              <button class="btn btn-sm danger" onclick="deleteItem('schedule', ${s.id})">🗑️</button>
+            </td>` : ''}
+        </tr>
+      `).join('');
+
+      const mobileCards = list.map(s => `
+        <article class="card">
+          <div class="card-top">
+            <span class="time-chip">${esc(s.time_range)}</span>
+            <div style="display:flex; gap:6px;">
               <span class="badge">${esc(s.day_name)}</span>
               <span class="badge green">${esc(s.class_type || 'نظری')}</span>
             </div>
-            <div style="font-size:0.84rem; color:var(--text-secondary); display:flex; gap:14px; flex-wrap:wrap;">
-              ${s.professor ? `<span>👨‍🏫 ${esc(s.professor)}</span>` : ''}
-              ${s.location ? `<span>📍 ${esc(s.location)}</span>` : ''}
-            </div>
           </div>
-          <div>
-            ${state.isAdmin ? `<button class="btn btn-sm danger" onclick="deleteItem('schedule', ${s.id})">حذف</button>` : ''}
+          <h4 class="card-title">${esc(s.course)}</h4>
+          <div class="card-meta">
+            ${s.professor ? `<span>👨‍🏫 ${esc(s.professor)}</span>` : ''}
+            ${s.location ? `<span>📍 ${esc(s.location)}</span>` : ''}
           </div>
-        </div>
+          ${state.isAdmin ? `
+            <div class="card-actions">
+              <button class="btn btn-sm edit" onclick="openAdminEditModal('schedule', ${s.id})">✏️ ویرایش</button>
+              <button class="btn btn-sm danger" onclick="deleteItem('schedule', ${s.id})">حذف</button>
+            </div>` : ''}
+        </article>
       `).join('');
+
+      el.innerHTML = `
+        <div class="schedule-table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>روز</th>
+                <th>ساعت</th>
+                <th>نام درس</th>
+                <th>استاد</th>
+                <th>محل برگزاری</th>
+                <th>نوع</th>
+                ${state.isAdmin ? '<th>مدیریت</th>' : ''}
+              </tr>
+            </thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+        </div>
+        <div class="schedule-mobile-list">${mobileCards}</div>
+      `;
     }
 
     function renderLabPills() {
-      document.getElementById('labs-group-pills').innerHTML = GROUPS_LIST.map(g => `
-        <button class="pill ${state.selectedGroup === g ? 'active' : ''}" onclick="state.selectedGroup='${g}'; renderLabPills(); renderLabs();">
-          ${g}
+      const dynamicGroups = [...new Set(state.labs.map(l => l.group_name).filter(g => g && g !== 'همه گروه‌ها'))];
+      const groups = ['همه گروه‌ها', ...(dynamicGroups.length ? dynamicGroups : ['گروه A', 'گروه B', 'گروه C', 'گروه D'])];
+      if (!groups.includes(state.selectedGroup)) state.selectedGroup = 'همه گروه‌ها';
+
+      window._labGroups = groups;
+      document.getElementById('labs-group-pills').innerHTML = groups.map((g, idx) => `
+        <button class="pill ${state.selectedGroup === g ? 'active' : ''}" onclick="state.selectedGroup=window._labGroups[${idx}]; renderLabPills(); renderLabs();">
+          ${esc(g)}
         </button>
       `).join('');
     }
@@ -2152,7 +2874,11 @@
             <span>⏰ ${esc(l.time_range)}</span>
             ${l.location ? `<span>📍 ${esc(l.location)}</span>` : ''}
           </div>
-          ${state.isAdmin ? `<div class="card-actions"><button class="btn btn-sm danger" onclick="deleteItem('labs', ${l.id})">حذف</button></div>` : ''}
+          ${state.isAdmin ? `
+            <div class="card-actions">
+              <button class="btn btn-sm edit" onclick="openAdminEditModal('labs', ${l.id})">✏️ ویرایش</button>
+              <button class="btn btn-sm danger" onclick="deleteItem('labs', ${l.id})">حذف</button>
+            </div>` : ''}
         </article>
       `).join('');
     }
@@ -2170,21 +2896,125 @@
         el.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">جزوه یا فایلی با این مشخصات پیدا نشد.</div>';
         return;
       }
-      el.innerHTML = list.map(r => `
-        <article class="card">
-          <div class="card-top">
-            <span class="badge">${esc(r.course)}</span>
-            <span class="badge exam">${esc(r.file_type || 'PDF')}</span>
+      el.innerHTML = list.map(r => {
+        const canPreview = Boolean(getEmbedPreviewUrl(r.file_url));
+        const dlUrl = getDirectDownloadUrl(r.file_url);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">${esc(r.course)}</span>
+              <span class="badge exam">${esc(r.file_type || 'PDF')}</span>
+            </div>
+            <h4 class="card-title">${esc(r.title)}</h4>
+            ${r.description ? `<p class="card-desc">${esc(r.description)}</p>` : ''}
+            <div class="card-actions" style="margin-top:auto;">
+              ${canPreview
+                ? `<button class="btn solid" style="flex:1;" onclick="openResourcePreview(${r.id})">👁️ مشاهده داخل سایت</button>
+                   <a href="${esc(dlUrl)}" target="_blank" rel="noopener noreferrer" class="btn ghost btn-sm" title="دانلود مستقیم">📥</a>`
+                : `<a href="${esc(dlUrl)}" target="_blank" rel="noopener noreferrer" class="btn solid" style="flex:1;">📥 مشاهده / دانلود فایل</a>`
+              }
+              <button class="btn ghost btn-sm" onclick="shareItem('res', ${r.id})" title="کپی لینک">🔗</button>
+              ${state.isAdmin ? `
+                <button class="btn btn-sm edit" onclick="openAdminEditModal('resources', ${r.id})" title="ویرایش">✏️</button>
+                <button class="btn btn-sm danger" onclick="deleteItem('resources', ${r.id})" title="حذف">🗑️</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openResourcePreview(id) {
+      const r = state.resources.find(item => item.id === id);
+      if (!r) return;
+      const previewUrl = getEmbedPreviewUrl(r.file_url);
+      const dlUrl = getDirectDownloadUrl(r.file_url);
+
+      if (!previewUrl) {
+        window.open(dlUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      document.getElementById('pm-title').textContent = r.title;
+      document.getElementById('pm-desc').textContent = r.description || '';
+      document.getElementById('pm-meta').textContent = [r.course, r.file_type].filter(Boolean).join(' • ');
+      document.getElementById('pm-dl-link').href = dlUrl;
+      document.getElementById('pm-share-btn').onclick = () => shareItem('res', r.id);
+      document.getElementById('pm-viewer').innerHTML = `<iframe src="${esc(previewUrl)}" allow="autoplay"></iframe>`;
+      openModal('pdf-modal');
+    }
+
+    // =================================================================
+    // GLOBAL QUICK SEARCH (SPOTLIGHT)
+    // =================================================================
+    function openGlobalSearch() {
+      openModal('search-modal');
+      const inp = document.getElementById('global-search-input');
+      inp.value = '';
+      document.getElementById('global-search-results').innerHTML = '<div class="empty-state">نام درس، استاد، عنوان ویدیو، جزوه یا امتحان را بنویسید...</div>';
+      setTimeout(() => inp.focus(), 60);
+    }
+
+    function runGlobalSearch() {
+      const q = (document.getElementById('global-search-input').value || '').trim().toLowerCase();
+      const box = document.getElementById('global-search-results');
+      if (!q) {
+        box.innerHTML = '<div class="empty-state">نام درس، استاد، عنوان ویدیو، جزوه یا امتحان را بنویسید...</div>';
+        return;
+      }
+
+      const hits = [];
+      state.videos.forEach(v => {
+        if (`${v.title} ${v.course} ${v.professor} ${v.description}`.toLowerCase().includes(q)) {
+          hits.push({ type: '🎬 ویدیو', title: v.title, sub: `${v.course} ${v.professor ? '• ' + v.professor : ''}`, action: () => { closeModal('search-modal'); switchSection('videos'); openVideoModal(v.id); } });
+        }
+      });
+      state.resources.forEach(r => {
+        if (`${r.title} ${r.course} ${r.description} ${r.file_type}`.toLowerCase().includes(q)) {
+          hits.push({ type: '📚 جزوه', title: r.title, sub: `${r.course} • ${r.file_type}`, action: () => { closeModal('search-modal'); switchSection('resources'); openResourcePreview(r.id); } });
+        }
+      });
+      state.announcements.forEach(a => {
+        if (`${a.title} ${a.body} ${a.date_label}`.toLowerCase().includes(q)) {
+          hits.push({ type: a.priority === 'exam' ? '⏳ امتحان' : '📢 اطلاعیه', title: a.title, sub: a.date_label || a.body.slice(0, 48), action: () => { closeModal('search-modal'); switchSection('dashboard'); } });
+        }
+      });
+      state.schedule.forEach(s => {
+        if (`${s.course} ${s.professor} ${s.day_name} ${s.location}`.toLowerCase().includes(q)) {
+          hits.push({ type: '📅 کلاس', title: s.course, sub: `${s.day_name} • ${s.time_range} ${s.location ? '• ' + s.location : ''}`, action: () => { closeModal('search-modal'); state.selectedDay = s.day_name; switchSection('schedule'); renderSchedulePills(); renderSchedule(); } });
+        }
+      });
+      state.labs.forEach(l => {
+        if (`${l.title} ${l.course} ${l.group_name} ${l.location} ${l.notes}`.toLowerCase().includes(q)) {
+          hits.push({ type: '🔬 عملی', title: l.title, sub: `${l.group_name} • ${l.day_date} • ${l.time_range}`, action: () => { closeModal('search-modal'); switchSection('labs'); } });
+        }
+      });
+
+      if (!hits.length) {
+        box.innerHTML = '<div class="empty-state">موردی با این عبارت پیدا نشد.</div>';
+        return;
+      }
+
+      window._searchHits = hits;
+      box.innerHTML = hits.slice(0, 20).map((h, i) => `
+        <button type="button" class="search-result-item" onclick="window._searchHits[${i}].action()">
+          <div>
+            <strong style="display:block; font-size:0.92rem;">${esc(h.title)}</strong>
+            <span style="font-size:0.79rem; color:var(--text-secondary);">${esc(h.sub)}</span>
           </div>
-          <h4 class="card-title">${esc(r.title)}</h4>
-          ${r.description ? `<p class="card-desc">${esc(r.description)}</p>` : ''}
-          <div class="card-actions" style="margin-top:auto;">
-            <a href="${esc(r.file_url)}" target="_blank" rel="noopener noreferrer" class="btn solid" style="flex:1;">📥 مشاهده / دانلود فایل</a>
-            ${state.isAdmin ? `<button class="btn btn-sm danger" onclick="deleteItem('resources', ${r.id})">حذف</button>` : ''}
-          </div>
-        </article>
+          <span class="badge">${h.type}</span>
+        </button>
       `).join('');
     }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openGlobalSearch();
+      }
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+      }
+    });
 
     // =================================================================
     // NAVIGATION, THEME & MODALS
@@ -2208,9 +3038,8 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
-      if (id === 'video-modal') {
-        document.getElementById('vm-player').innerHTML = '';
-      }
+      if (id === 'video-modal') document.getElementById('vm-player').innerHTML = '';
+      if (id === 'pdf-modal') document.getElementById('pm-viewer').innerHTML = '';
     }
 
     function toggleTheme() {
@@ -2219,6 +3048,8 @@
       html.dataset.theme = next;
       localStorage.setItem('med1404_theme', next);
       document.getElementById('theme-icon').textContent = next === 'dark' ? '☀️' : '🌙';
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', next === 'dark' ? '#060e1a' : '#f1f5f9');
     }
 
     function showToast(msg) {
@@ -2236,12 +3067,15 @@
       const savedTheme = localStorage.getItem('med1404_theme') || 'dark';
       document.documentElement.dataset.theme = savedTheme;
       document.getElementById('theme-icon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', savedTheme === 'dark' ? '#060e1a' : '#f1f5f9');
 
       const gatePassed = checkClassGate();
       if (gatePassed) maybeAutoShowWelcome();
 
       await checkAdminSession();
-      await loadAllData();
+      await loadAllData(false);
+      handleDeepLinkHash();
     })();
   </script>
 </body>
